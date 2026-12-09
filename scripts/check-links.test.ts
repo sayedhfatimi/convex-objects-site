@@ -161,7 +161,7 @@ describe("build", () => {
     "renders a docs tree: links that leave docs/ point at GitHub at the ref, the rest stay on the site",
     () => {
       const repo = fixtureRepo({
-        "docs/grants.md": [
+        "docs/housekeeping.md": [
           "# Grants",
           "",
           "A grant lends a role for a while.",
@@ -172,14 +172,14 @@ describe("build", () => {
           "",
         ].join("\n"),
         "docs/get-started/README.md": "# Get started\n\nInstall, then check.\n",
-        "docs/get-started/first-check.md": [
-          "# Your first check",
+        "docs/get-started/buckets.md": [
+          "# Buckets",
           "",
-          "The code is [`x.ts`](../../example/convex/x.ts). Install as in [the README](../../README.md#install); see [the changelog](../../CHANGELOG.md), [time limits](../grants.md#time-limits), [the section](README.md) and [`require`](../reference/checks.md#require).",
+          "The code is [`x.ts`](../../example/convex/x.ts). Install as in [the README](../../README.md#install); see [the changelog](../../CHANGELOG.md), [time limits](../housekeeping.md#time-limits), [the section](README.md) and [`require`](../reference/jobs.md#require).",
           "",
         ].join("\n"),
         "docs/reference/README.md": "# API reference\n\nThe exports.\n",
-        "docs/reference/checks.md": [
+        "docs/reference/jobs.md": [
           "# Checks",
           "",
           "## `require`",
@@ -213,7 +213,7 @@ describe("build", () => {
       expect(home).toContain("site <code>unknown</code>"); // a temp copy isn't a checkout
       expect(home).toContain("A Valeon project");
 
-      const check = pub("get-started/first-check/index.html");
+      const check = pub("get-started/buckets/index.html");
       expect(check).toContain(
         `href="https://github.com/sayedhfatimi/convex-objects/blob/main/example/convex/x.ts"`,
       );
@@ -223,29 +223,27 @@ describe("build", () => {
       expect(check).toContain(
         `href="https://github.com/sayedhfatimi/convex-objects/blob/main/CHANGELOG.md"`,
       );
-      expect(check).toContain(`href="/grants/#time-limits"`);
+      expect(check).toContain(`href="/housekeeping/#time-limits"`);
       expect(check).toContain(`href="/get-started/"`);
-      expect(check).toContain(`href="/reference/checks/#require"`);
-      expect(check).toContain(
-        "<title>Your first check – convex-objects</title>",
-      );
+      expect(check).toContain(`href="/reference/jobs/#require"`);
+      expect(check).toContain("<title>Buckets – convex-objects</title>");
       expect(check).toContain(
         `<meta property="og:image" content="https://convex-objects.dev/brand/convex-objects-og-light.png">`,
       );
       expect(check).toContain(footer);
       expect(check).toContain(
-        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/get-started/first-check.md",
+        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/get-started/buckets.md",
       );
 
       expect(pub("get-started/index.html")).toContain(
         "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/get-started/README.md",
       );
-      expect(pub("grants/index.html")).toContain(
-        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/grants.md",
+      expect(pub("housekeeping/index.html")).toContain(
+        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/housekeeping.md",
       );
-      const checks = pub("reference/checks/index.html");
+      const checks = pub("reference/jobs/index.html");
       expect(checks).toContain(
-        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/reference/checks.md",
+        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/reference/jobs.md",
       );
       expect(checks).toContain(
         `<code class="co-name">ctx</code><span class="co-type">QueryCtx</span><span class="co-qual co-required">required</span>`,
@@ -285,7 +283,7 @@ describe("build", () => {
     "a docs page missing from nav.json fails the build",
     () => {
       const repo = fixtureRepo({
-        "docs/grants.md": "# Grants\n",
+        "docs/housekeeping.md": "# Grants\n",
         "docs/not-in-nav.md": "# Not in nav\n",
       });
       const { code, out } = build({ CO_REF: "main", CO_REPO: repo });
@@ -299,7 +297,7 @@ describe("build", () => {
     "HTML comment lines in the docs stay out of the site, except inside code blocks",
     () => {
       const repo = fixtureRepo({
-        "docs/grants.md": [
+        "docs/housekeeping.md": [
           "# Grants",
           "",
           "<!-- sample: condensed -->",
@@ -317,7 +315,7 @@ describe("build", () => {
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const grants = readFileSync(
-        join(site, "public/grants/index.html"),
+        join(site, "public/housekeeping/index.html"),
         "utf8",
       );
       expect(grants).not.toContain("sample: condensed");
@@ -702,7 +700,7 @@ describe("reference layout", () => {
     () => {
       const repo = fixtureRepo({
         "docs/reference/README.md": "# API reference\n\nThe exports.\n",
-        "docs/reference/checks.md": [
+        "docs/reference/jobs.md": [
           "# Checks",
           "",
           "## `require`",
@@ -726,7 +724,7 @@ describe("reference layout", () => {
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const checks = readFileSync(
-        join(site, "public/reference/checks/index.html"),
+        join(site, "public/reference/jobs/index.html"),
         "utf8",
       );
       expect(checks).toContain(
@@ -746,7 +744,7 @@ describe("reference layout", () => {
     () => {
       const repo = fixtureRepo({
         "docs/reference/README.md": "# API reference\n\nThe exports.\n",
-        "docs/reference/policy.md": [
+        "docs/reference/stores.md": [
           "# Policy",
           "",
           "## `Result<T>`",
@@ -764,7 +762,7 @@ describe("reference layout", () => {
       expect(code).toBe(0);
       expect(checkReference(join(site, "public"))).toEqual([]);
       const policy = readFileSync(
-        join(site, "public/reference/policy/index.html"),
+        join(site, "public/reference/stores/index.html"),
         "utf8",
       );
       const desktop = sidebarList(policy, "hx:max-md:hidden");
@@ -799,7 +797,7 @@ describe("descriptions", () => {
     () => {
       const long = `${"A sentence that goes on and on ".repeat(10)}until it ends.`;
       const repo = fixtureRepo({
-        "docs/grants.md": [
+        "docs/housekeeping.md": [
           "# Grants",
           "",
           "This page covers [grants](reference/grants.md#grant) and `openGrant`. It is **short**.",
@@ -817,7 +815,7 @@ describe("descriptions", () => {
           "| Organizations | yes | yes |",
           "",
         ].join("\n"),
-        "docs/get-started/clerk.md": [
+        "docs/get-started/convex-storage.md": [
           "# Clerk set-up",
           "",
           "<!-- sample: condensed -->",
@@ -830,7 +828,7 @@ describe("descriptions", () => {
           "After the list, the prose.",
           "",
         ].join("\n"),
-        "docs/staff-reach.md": `# Staff reach\n\n${long}\n`,
+        "docs/self-hosting.md": `# Staff reach\n\n${long}\n`,
       });
       const { code, out, site } = build({ CO_REF: "main", CO_REPO: repo });
       expect(out).not.toContain("ERROR");
@@ -840,17 +838,17 @@ describe("descriptions", () => {
           /<meta name="description" content="([^"]*)"/,
         )?.[1];
 
-      expect(description("grants")).toBe(
+      expect(description("housekeeping")).toBe(
         "This page covers grants and openGrant. It is short.",
       );
-      expect(description("grants")).not.toStartWith("Grants This");
+      expect(description("housekeeping")).not.toStartWith("Grants This");
       expect(description("providers")).toBe(
         "This page compares what the three adapters support.",
       );
-      expect(description("get-started/clerk")).toBe(
+      expect(description("get-started/convex-storage")).toBe(
         "After the list, the prose.",
       );
-      const cut = description("staff-reach") ?? "";
+      const cut = description("self-hosting") ?? "";
       expect(cut).toEndWith("…");
       expect(cut.length).toBeLessThanOrEqual(200);
       expect(description("changelog")).toBe(
@@ -866,7 +864,7 @@ describe("analytics", () => {
     "the Cloudflare beacon is on the page only when HUGO_CF_BEACON_TOKEN is set, without integrity=",
     () => {
       const repo = fixtureRepo({
-        "docs/grants.md": "# Grants\n",
+        "docs/housekeeping.md": "# Grants\n",
       });
       const { code, out, site } = build({
         CO_REF: "main",
@@ -876,7 +874,7 @@ describe("analytics", () => {
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const grants = readFileSync(
-        join(site, "public/grants/index.html"),
+        join(site, "public/housekeeping/index.html"),
         "utf8",
       );
       expect(grants).toContain(
@@ -895,15 +893,15 @@ describe("pages for AI coding assistants", () => {
     "llms.txt lists every page, llms-full.txt has them all in nav order, and each page has an index.md with absolute links",
     () => {
       const repo = fixtureRepo({
-        "docs/grants.md":
+        "docs/housekeeping.md":
           "# Grants\n\nA grant lends a role for a while. More text.\n\n## Time limits\n\nEvery grant ends.\n",
         "docs/get-started/README.md": "# Get started\n\nInstall, then check.\n",
-        "docs/get-started/first-check.md": [
+        "docs/get-started/buckets.md": [
           "# First check",
           "",
           "A check asks one question. Then it answers.",
           "",
-          "Code is [`firstCheck.ts`](../../example/convex/firstCheck.ts); see [Time limits](../grants.md#time-limits), [the section](README.md) and [the top](#top).",
+          "Code is [`firstCheck.ts`](../../example/convex/firstCheck.ts); see [Time limits](../housekeeping.md#time-limits), [the section](README.md) and [the top](#top).",
           "",
           "```ts",
           "const kept = list[0](../not-a-link.md);",
@@ -921,18 +919,18 @@ describe("pages for AI coding assistants", () => {
       const llms = pub("llms.txt");
       const lines = llms.split("\n");
       expect(lines[0]).toBe("# convex-objects");
-      expect(lines[2]).toStartWith("> Access for Convex, any sign-in.");
+      expect(lines[2]).toStartWith("> Objects for Convex, any store.");
       const entries = lines.filter((line) => line.startsWith("- ["));
       const pages = [
         "get-started",
-        "get-started/first-check",
-        "grants",
+        "get-started/buckets",
+        "housekeeping",
         "changelog",
       ];
       expect(entries).toHaveLength(pages.length);
       // the title is nav.json's, not the page's own heading
       expect(llms).toContain(
-        "- [Your first check](https://convex-objects.dev/get-started/first-check/index.md): A check asks one question.",
+        "- [Buckets](https://convex-objects.dev/get-started/buckets/index.md): A check asks one question.",
       );
       expect(llms).toContain("\n## Get started\n");
       // every entry's markdown copy is a built file; the homepage is not listed
@@ -946,7 +944,7 @@ describe("pages for AI coding assistants", () => {
 
       // llms-full.txt: every title, in nav order, no homepage shortcodes
       const full = pub("llms-full.txt");
-      const at = ["Get started", "Your first check", "Grants", "Changelog"].map(
+      const at = ["Get started", "Buckets", "Housekeeping", "Changelog"].map(
         (t) =>
           full.indexOf(`\ntitle: "${t}"\nurl: https://convex-objects.dev/`),
       );
@@ -956,7 +954,7 @@ describe("pages for AI coding assistants", () => {
       expect(full).not.toContain("hextra/");
 
       // the markdown copy: absolute links, code blocks untouched, docs links point at pages
-      const md = pub("get-started/first-check/index.md");
+      const md = pub("get-started/buckets/index.md");
       expect(md).toStartWith("# First check\n");
       expect(md.replace(/```[\s\S]*?```/g, "")).not.toMatch(
         /\]\((?!https?:\/\/)[^)#][^)]*\)/,
@@ -964,14 +962,16 @@ describe("pages for AI coding assistants", () => {
       expect(md).toContain(
         "](https://github.com/sayedhfatimi/convex-objects/blob/main/example/convex/firstCheck.ts)",
       );
-      expect(md).toContain("](https://convex-objects.dev/grants/#time-limits)");
+      expect(md).toContain(
+        "](https://convex-objects.dev/housekeeping/#time-limits)",
+      );
       expect(md).toContain("](https://convex-objects.dev/get-started/)");
       expect(md).toContain(
-        "](https://convex-objects.dev/get-started/first-check/#top)",
+        "](https://convex-objects.dev/get-started/buckets/#top)",
       );
       expect(md).toContain("list[0](../not-a-link.md)");
       expect(full).toContain(
-        "](https://convex-objects.dev/grants/#time-limits)",
+        "](https://convex-objects.dev/housekeeping/#time-limits)",
       );
 
       // no feed (the fixture has no pages for the homepage's links, so check-links is not run here)
@@ -998,7 +998,7 @@ describe("homepage use cases", () => {
             "layout: hextra-home",
             "---",
             "",
-            '{{< use-case title="Support access" link="/grants/" >}}',
+            '{{< use-case title="Support access" link="/housekeeping/" >}}',
             "Staff borrow a role for a while.",
             "{{< /use-case >}}",
             "",
@@ -1009,11 +1009,11 @@ describe("homepage use cases", () => {
       expect(code).toBe(0);
 
       const home = readFileSync(join(site, "public/index.html"), "utf8");
-      expect(home).toContain(`<a href="/grants/">Support access</a>`);
+      expect(home).toContain(`<a href="/housekeeping/">Support access</a>`);
 
       const links = checkLinks(join(site, "public"));
       expect(links.code).not.toBe(0);
-      expect(links.out).toContain("/index.html: /grants/");
+      expect(links.out).toContain("/index.html: /housekeeping/");
     },
     { timeout: 60_000 },
   );
@@ -1061,13 +1061,13 @@ describe("production ref", () => {
     () => {
       const repo = fixtureRepo(
         {
-          "docs/grants.md": "# Grants\n\nFrom the tag.\n",
+          "docs/housekeeping.md": "# Grants\n\nFrom the tag.\n",
         },
         "1.0.0",
       );
       git(repo, "tag", "-a", "v1.0.0", "-m", "v1.0.0");
       branchWith(repo, "v1.0.0", {
-        "docs/grants.md": "# Grants\n\nFrom the branch.\n",
+        "docs/housekeeping.md": "# Grants\n\nFrom the branch.\n",
         "package.json": `{ "version": "6.6.6" }\n`,
       });
       const { code, out, site } = build({
@@ -1077,7 +1077,7 @@ describe("production ref", () => {
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const grants = readFileSync(
-        join(site, "public/grants/index.html"),
+        join(site, "public/housekeeping/index.html"),
         "utf8",
       );
       expect(grants).toContain("From the tag.");
@@ -1100,7 +1100,7 @@ describe("production ref", () => {
     "refs/tags/v<version> fails when only a branch of that name exists",
     () => {
       const repo = fixtureRepo({
-        "docs/grants.md": "# Grants\n",
+        "docs/housekeeping.md": "# Grants\n",
       });
       branchWith(repo, "v2.0.0", { "x.txt": "x\n" });
       const { code, out, site } = build({
@@ -1130,7 +1130,7 @@ describe("preview builds", () => {
     () => {
       const repo = fixtureRepo({
         "docs/get-started/README.md": "# Get started\n\nInstall, then check.\n",
-        "docs/grants.md": "# Grants\n\nA grant lends a role.\n",
+        "docs/housekeeping.md": "# Grants\n\nA grant lends a role.\n",
       });
       const base = "https://docs-convex-objects-site.example.workers.dev/";
       const { code, out, site } = build({
@@ -1142,13 +1142,15 @@ describe("preview builds", () => {
       expect(code).toBe(0);
       const pub = (path: string) =>
         readFileSync(join(site, "public", path), "utf8");
-      const grants = pub("grants/index.html");
-      expect(grants).toContain(`<link rel="canonical" href="${base}grants/"`);
+      const grants = pub("housekeeping/index.html");
+      expect(grants).toContain(
+        `<link rel="canonical" href="${base}housekeeping/"`,
+      );
       expect(grants).toContain(
         `<meta property="og:image" content="${base}brand/convex-objects-og-light.png">`,
       );
       expect(grants).not.toContain("https://convex-objects.dev/");
-      expect(pub("llms.txt")).toContain(`${base}grants/index.md`);
+      expect(pub("llms.txt")).toContain(`${base}housekeeping/index.md`);
       expect(pub("_headers")).toEndWith("/*\n  X-Robots-Tag: noindex\n");
       expect(pub("_headers")).toContain("/*.md\n");
     },
