@@ -58,7 +58,7 @@ What it does
   >}}
   {{< hextra/feature-card
     title="Signed downloads"
-    subtitle="`downloadUrl` signs a link only for a registered object, and returns `null` for an unknown id, a key nobody registered, or a pending, failed or deleted object. File names where the provider honours them, batches of links, and public URLs behind a CDN."
+    subtitle="`downloadUrl` signs a link only for a registered object that is `ready`, and returns `null` for anything else: an unknown id, a key nobody registered, or a pending, replacing, failed or deleted object. File names where the provider honours them, batches of links, and public URLs behind a CDN."
     link="/downloads/"
   >}}
   {{< hextra/feature-card
