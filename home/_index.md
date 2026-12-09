@@ -1,6 +1,6 @@
 ---
-title: "convex-objects: Access for Convex, any sign-in"
-description: "Roles, memberships, invitations, time-limited grants and an audit trail for Convex, stored in your deployment, with any sign-in provider. Swap the provider, keep the user ids, and every role, membership and grant keeps working."
+title: "convex-objects: Objects for Convex, any store"
+description: "Store files for your Convex app in any S3-compatible bucket or in Convex's own file storage, behind one register. Links are signed only for registered objects, and objects move between providers without changing their ids."
 layout: hextra-home
 toc: false
 ---
@@ -10,17 +10,17 @@ toc: false
 <div class="co-hero">
 
 {{< hextra/hero-badge link="/providers/" >}}
-Adapters for Clerk, WorkOS and Convex Auth&nbsp;→
+S3, R2, B2, MinIO, Convex storage and more&nbsp;→
 {{< /hextra/hero-badge >}}
 
 {{< hextra/hero-headline >}}
-Access for Convex, any sign-in.
+Objects for Convex, any store.
 {{< /hextra/hero-headline >}}
 
 <div class="co-hero-lead">
 
 {{< hextra/hero-subtitle >}}
-Roles, memberships, invitations, time-limited grants and an audit trail for Convex, stored in your deployment, with **any sign-in provider**. Swap the provider, keep the user ids, and every role, membership and grant keeps working.
+Store files for your Convex app in **any S3-compatible bucket** or in Convex's own file storage, behind one register. Every object has an owner, a status and a size, links are signed only for registered objects, and objects move between providers without changing their ids.
 {{< /hextra/hero-subtitle >}}
 
 </div>
@@ -48,38 +48,38 @@ bun add @sayedhfatimi/convex-objects
 What it does
 {{< /hextra/hero-section >}}
 
-<p class="co-section-lead">One client, built with <code>defineAccess</code> from the policy you write in code. No check takes a user id: the caller comes from <code>ctx.auth</code> through your sign-in adapter (or, for API keys and workers, from a credential your server verified), and anything your policy doesn't allow is denied.</p>
+<p class="co-section-lead">One client, <code>Objects</code>, built from the stores you declare in code. Your functions decide who may do what; the component registers every object, signs its links and verifies what arrives. Browser uploads go straight to the provider: the bytes never pass through Convex.</p>
 
 {{< hextra/feature-grid >}}
   {{< hextra/feature-card
-    title="Scopes and ranked roles"
-    subtitle="An org, a team, a project or the whole app: each is a scope, with ranked roles. A member holds one role per scope, and the ceiling caps which roles they may give."
-    link="/scopes-and-roles/"
+    title="Verified uploads"
+    subtitle="A signed `PUT`, or signed parts for large files, straight from the browser. An object is `ready` only once the provider holds it within the store's `maxSize` and with the declared type; anything else is deleted."
+    link="/uploads/"
   >}}
   {{< hextra/feature-card
-    title="Any sign-in"
-    subtitle="Adapters for Clerk, WorkOS and Convex Auth read the caller from the sign-in token; write your own for any other provider. Each takes an `issuers` option, so several combine with `combine`."
-    link="/providers/"
+    title="Signed downloads"
+    subtitle="`downloadUrl` signs a link only for a registered object, and returns `null` for an unknown id, a key nobody registered, or a pending, failed or deleted object. File names, batches of links, and public URLs behind a CDN."
+    link="/downloads/"
   >}}
   {{< hextra/feature-card
-    title="Invitations"
-    subtitle="`invite` returns a single-use token once and stores only its SHA-256 hash; your app sends it, with any mailer. Bind it to a verified email, to whoever holds the link, or to your own check."
-    link="/invitations/"
+    title="Copy and move"
+    subtitle="Copies between stores and providers run as jobs. A move keeps each object's id: it is repointed once its bytes are verified, then its source is deleted. Transfers to and from URLs other systems signed, too."
+    link="/copy-and-move/"
   >}}
   {{< hextra/feature-card
-    title="Time-limited grants"
-    subtitle="A role in a scope for a while, with a reason and an expiry: support access and break-glass. Opening, closing and expiry are audited, and each grant kind sets what the owner sees."
-    link="/grants/"
+    title="Adopt what is there"
+    subtitle="`adopt` registers the objects already in a bucket as they are: nothing is copied or renamed. `reconcile` reports the drift both ways without writing a row."
+    link="/adoption/"
   >}}
   {{< hextra/feature-card
-    title="Audit and erasure"
-    subtitle="Every change writes one audit entry, in the same mutation. Purge old entries on your own schedule, and erase a person with `redactSubject`: a pseudonym keeps the trail's shape."
-    link="/audit-and-erasure/"
+    title="Bucket check"
+    subtitle="A test of a store's set-up: credentials, bucket, write, read, delete, clock and CORS. Each step that fails says what to change in the provider's dashboard."
+    link="/bucket-check/"
   >}}
   {{< hextra/feature-card
-    title="Record-level rules"
-    subtitle="&quot;Only the author edits this post&quot;: rules about rows, over convex-helpers' row-level security. Deny by default, per table and per operation."
-    link="/record-level/"
+    title="Tenants and quotas"
+    subtitle="Serve several customers from one deployment with `tenant`. Limit what each owner or tenant holds in bytes, objects or both; pending uploads count until they are verified."
+    link="/tenants-and-quotas/"
   >}}
 {{< /hextra/feature-grid >}}
 
@@ -91,26 +91,26 @@ What it does
 What you can build
 {{< /hextra/hero-section >}}
 
-<p class="co-section-lead">Each page shows the code. The component holds roles, memberships, grants and the audit trail, and never reads your app's own tables.</p>
+<p class="co-section-lead">Each page shows the code. The three guides' samples are type-checked, and each guide's flow runs as a test.</p>
 
 {{< hextra/feature-grid >}}
-  {{< use-case title="Support access and break-glass" link="/grants/" >}}
-A customer opens support access for a named member of your staff by invitation, with a reason and an expiry. Your staff tooling opens break-glass through the system path; with `afterClose` visibility, the owner sees it once it is closed.
+  {{< use-case title="Profile pictures" link="/guides/profile-pictures/" >}}
+People upload a picture from the browser and everyone signed in sees it. It becomes the profile's only in your `onUploaded` hook, once its bytes are verified, and the store's `accept` and `maxSize` refuse the wrong file before any bytes move.
   {{< /use-case >}}
-  {{< use-case title="A staff app across customer orgs" link="/staff-reach/" >}}
-Your support staff read every org's members and projects without joining any of them. Reach is off unless a staff role declares it, permission by permission, and a change made through it is audited as staff.
+  {{< use-case title="Video uploads with progress" link="/guides/video-uploads/" >}}
+Videos of many gigabytes go up as multipart uploads, the parts in parallel, with a progress bar and a cancel button. A finished video appears in the library once it has been checked.
   {{< /use-case >}}
-  {{< use-case title="Team invitations" link="/invitations/" >}}
-Invite by email, bound to the invitee's verified email address. Or hand out a short-lived invite link, or, with a hook, let anyone with a verified email at a domain join.
+  {{< use-case title="Worker outputs" link="/guides/worker-outputs/" >}}
+A worker outside Convex writes a run's files straight to the bucket under keys of its own. One call returns a link for each file, one call reports them all sent, and the sweep completes any it never reports whose bytes arrived.
   {{< /use-case >}}
-  {{< use-case title="Ownership transfer with step-up" link="/ownership/" >}}
-Each scope of an owned kind has exactly one owner, who can't leave or be removed. Ownership moves only by transfer to another member, and `freshWithin` refuses it unless the owner signed in or re-verified recently, where your provider supplies that time.
+  {{< use-case title="Changing provider, ids unchanged" link="/providers/changing-provider/" >}}
+Moving a store's objects to another provider is a data job, not a code change. Each object keeps its id, so every reference your tables hold stays valid, and links signed afterwards point at the new provider.
   {{< /use-case >}}
-  {{< use-case title="API keys and workers" link="/machine-callers/" >}}
-Your app verifies the key, by a hash lookup, builds a caller with `verifiedCaller` and checks through `withCaller`. Keys get an issuer of your own and hold roles like any subject, issuer-locked.
+  {{< use-case title="Files that expire" link="/housekeeping/" >}}
+Give a store's objects an `expireAfter`, and each is deleted when it comes, as `delete` would: its bytes go, a tombstone stays and your `onDeleted` hook runs. Each object schedules its own next check, so there is no cron of yours.
   {{< /use-case >}}
-  {{< use-case title="Moving from Clerk to WorkOS" link="/providers/moving-between-providers/" >}}
-Key memberships by your own user id with `resolveSubject`, read both providers' tokens with `combine` during the move, then drop the old issuer. No stored row changes.
+  {{< use-case title="Start with no bucket" link="/get-started/convex-storage/" >}}
+A store on Convex's own file storage needs no bucket and no key, the quickest way to start. It has no listing and no stored headers; the page lists everything such a store can't do.
   {{< /use-case >}}
 {{< /hextra/feature-grid >}}
 
@@ -122,7 +122,7 @@ Key memberships by your own user id with `resolveSubject`, read both providers' 
 Read the docs
 {{< /hextra/hero-section >}}
 
-<p>Start with <a href="/get-started/">Get started</a>: install and mount the component, write your policy, and guard your first query. Then <a href="/scopes-and-roles/">Scopes and roles</a>, the <a href="/security/">Security model</a> and the <a href="/reference/">API reference</a>.</p>
+<p>Start with <a href="/get-started/">Get started</a>: install and mount the component, declare one store, and upload and download a first file. Then <a href="/what-your-app-writes/">What your app writes</a>, <a href="/security/">Credentials and the security model</a> and the <a href="/reference/">API reference</a>.</p>
 
 </div>
 
