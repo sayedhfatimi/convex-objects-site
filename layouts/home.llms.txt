@@ -6,7 +6,7 @@
 
 > {{ site.Params.description }}
 
-For agents: the package is `@sayedhfatimi/convex-access` (`bun add @sayedhfatimi/convex-access`). Build the client with `defineAccess` from `@sayedhfatimi/convex-access`, mount the component with `@sayedhfatimi/convex-access/convex.config.js` (also exported as `/convex.config`), take your sign-in adapter from `@sayedhfatimi/convex-access/clerk`, `/workos` or `/convex-auth`, record-level rules from `@sayedhfatimi/convex-access/rls`, and register the component in tests with `@sayedhfatimi/convex-access/test`. {{ "reference/" | absURL }} is the exact contract (signatures, options, errors); the concept pages explain the model. Every page has a markdown copy at the same address plus `index.md`, for example {{ "reference/checks/index.md" | absURL }}.
+For agents: the package is `@sayedhfatimi/convex-objects` (`bun add @sayedhfatimi/convex-objects`). Build the client with `defineAccess` from `@sayedhfatimi/convex-objects`, mount the component with `@sayedhfatimi/convex-objects/convex.config.js` (also exported as `/convex.config`), take your sign-in adapter from `@sayedhfatimi/convex-objects/clerk`, `/workos` or `/convex-auth`, record-level rules from `@sayedhfatimi/convex-objects/rls`, and register the component in tests with `@sayedhfatimi/convex-objects/test`. {{ "reference/" | absURL }} is the exact contract (signatures, options, errors); the concept pages explain the model. Every page has a markdown copy at the same address plus `index.md`, for example {{ "reference/checks/index.md" | absURL }}.
 
 Every page is plain markdown at the link below; all of them in one file: {{ "llms-full.txt" | absURL }}
 {{- $group := "" -}}

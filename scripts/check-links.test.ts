@@ -20,7 +20,7 @@ afterAll(() => {
 });
 
 function tempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), "ca-site-test-"));
+  const dir = mkdtempSync(join(tmpdir(), "co-site-test-"));
   temps.push(dir);
   return dir;
 }
@@ -115,7 +115,7 @@ const SITE_FILES = [
 ];
 
 /**
- * The convex-access commit the reference layout tests build from GitHub: `main` with the docs in
+ * The convex-objects commit the reference layout tests build from GitHub: `main` with the docs in
  * the site's reference format. A SHA, not `main`, so the pinned counts don't move when `main`
  * does. Switch to `v0.1.0` once it is tagged.
  */
@@ -193,8 +193,8 @@ describe("build", () => {
         ].join("\n"),
       });
       const { code, out, site } = build({
-        CA_REF: "main",
-        CA_REPO: repo,
+        CO_REF: "main",
+        CO_REPO: repo,
         HUGO_CF_BEACON_TOKEN: "",
       });
       expect(out).not.toContain("ERROR");
@@ -203,10 +203,10 @@ describe("build", () => {
         readFileSync(join(site, "public", path), "utf8");
 
       // the footer: the release these docs are for, and the commits they were built from
-      const footer = `<a href="https://github.com/sayedhfatimi/convex-access/tree/main" target="_blank" rel="noreferrer">Docs for v9.9.9</a>`;
+      const footer = `<a href="https://github.com/sayedhfatimi/convex-objects/tree/main" target="_blank" rel="noreferrer">Docs for v9.9.9</a>`;
       const home = pub("index.html");
       expect(home).toContain(
-        `<meta property="og:image" content="https://convex-access.dev/brand/convex-access-og-light.png">`,
+        `<meta property="og:image" content="https://convex-objects.dev/brand/convex-objects-og-light.png">`,
       );
       expect(home).not.toContain("cloudflareinsights");
       expect(home).toContain(footer);
@@ -215,45 +215,45 @@ describe("build", () => {
 
       const check = pub("get-started/first-check/index.html");
       expect(check).toContain(
-        `href="https://github.com/sayedhfatimi/convex-access/blob/main/example/convex/x.ts"`,
+        `href="https://github.com/sayedhfatimi/convex-objects/blob/main/example/convex/x.ts"`,
       );
       expect(check).toContain(
-        `href="https://github.com/sayedhfatimi/convex-access/blob/main/README.md#install"`,
+        `href="https://github.com/sayedhfatimi/convex-objects/blob/main/README.md#install"`,
       );
       expect(check).toContain(
-        `href="https://github.com/sayedhfatimi/convex-access/blob/main/CHANGELOG.md"`,
+        `href="https://github.com/sayedhfatimi/convex-objects/blob/main/CHANGELOG.md"`,
       );
       expect(check).toContain(`href="/grants/#time-limits"`);
       expect(check).toContain(`href="/get-started/"`);
       expect(check).toContain(`href="/reference/checks/#require"`);
       expect(check).toContain(
-        "<title>Your first check – convex-access</title>",
+        "<title>Your first check – convex-objects</title>",
       );
       expect(check).toContain(
-        `<meta property="og:image" content="https://convex-access.dev/brand/convex-access-og-light.png">`,
+        `<meta property="og:image" content="https://convex-objects.dev/brand/convex-objects-og-light.png">`,
       );
       expect(check).toContain(footer);
       expect(check).toContain(
-        "https://github.com/sayedhfatimi/convex-access/edit/main/docs/get-started/first-check.md",
+        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/get-started/first-check.md",
       );
 
       expect(pub("get-started/index.html")).toContain(
-        "https://github.com/sayedhfatimi/convex-access/edit/main/docs/get-started/README.md",
+        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/get-started/README.md",
       );
       expect(pub("grants/index.html")).toContain(
-        "https://github.com/sayedhfatimi/convex-access/edit/main/docs/grants.md",
+        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/grants.md",
       );
       const checks = pub("reference/checks/index.html");
       expect(checks).toContain(
-        "https://github.com/sayedhfatimi/convex-access/edit/main/docs/reference/checks.md",
+        "https://github.com/sayedhfatimi/convex-objects/edit/main/docs/reference/checks.md",
       );
       expect(checks).toContain(
-        `<code class="ca-name">ctx</code><span class="ca-type">QueryCtx</span><span class="ca-qual ca-required">required</span>`,
+        `<code class="co-name">ctx</code><span class="co-type">QueryCtx</span><span class="co-qual co-required">required</span>`,
       );
       expect(checkReference(join(site, "public"))).toEqual([]);
 
       expect(pub("changelog/index.html")).toContain(
-        "<title>Changelog – convex-access</title>",
+        "<title>Changelog – convex-objects</title>",
       );
 
       const data = JSON.parse(
@@ -288,7 +288,7 @@ describe("build", () => {
         "docs/grants.md": "# Grants\n",
         "docs/not-in-nav.md": "# Not in nav\n",
       });
-      const { code, out } = build({ CA_REF: "main", CA_REPO: repo });
+      const { code, out } = build({ CO_REF: "main", CO_REPO: repo });
       expect(code).not.toBe(0);
       expect(out).toContain("docs/not-in-nav.md");
     },
@@ -313,7 +313,7 @@ describe("build", () => {
           "",
         ].join("\n"),
       });
-      const { code, out, site } = build({ CA_REF: "main", CA_REPO: repo });
+      const { code, out, site } = build({ CO_REF: "main", CO_REPO: repo });
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const grants = readFileSync(
@@ -328,7 +328,7 @@ describe("build", () => {
 });
 
 /**
- * convex-access's reference at CONTENT_REF, page by page: entry headings (h2 and h3), labels,
+ * convex-objects's reference at CONTENT_REF, page by page: entry headings (h2 and h3), labels,
  * parameter rows (a name and a type), definition rows, pulled-up defaults, and the search
  * index's fragments (one per entry, plus the page's own).
  */
@@ -438,12 +438,12 @@ const PINNED: Record<
 describe("reference layout", () => {
   let built: ReturnType<typeof build>;
   beforeAll(() => {
-    built = build({ CA_REF: CONTENT_REF, HUGO_CF_BEACON_TOKEN: "" });
+    built = build({ CO_REF: CONTENT_REF, HUGO_CF_BEACON_TOKEN: "" });
   }, 180_000);
   const pub = (path: string) =>
     readFileSync(join(built.site, "public", path), "utf8");
 
-  test("reference pages render as parameter lists (pinned convex-access commit)", () => {
+  test("reference pages render as parameter lists (pinned convex-objects commit)", () => {
     expect(built.out).not.toContain("ERROR");
     expect(built.code).toBe(0);
     expect(checkReference(join(built.site, "public"))).toEqual([]);
@@ -461,11 +461,11 @@ describe("reference layout", () => {
       const html = pub(`reference/${name}/index.html`);
       const n = (re: RegExp) => (html.match(re) ?? []).length;
       counted[name] = {
-        entries: n(/<h[23] [^>]*class="ca-entry"/g),
-        labels: n(/<p class="ca-label"/g),
-        params: n(/<li class="ca-row">/g),
-        defs: n(/<li class="ca-row ca-def">/g),
-        defaults: n(/<span class="ca-default">/g),
+        entries: n(/<h[23] [^>]*class="co-entry"/g),
+        labels: n(/<p class="co-label"/g),
+        params: n(/<li class="co-row">/g),
+        defs: n(/<li class="co-row co-def">/g),
+        defaults: n(/<span class="co-default">/g),
         search: Object.keys(search[`/reference/${name}/`]?.data ?? {}).length,
       };
     }
@@ -473,7 +473,7 @@ describe("reference layout", () => {
     const labels: Record<string, number> = {};
     for (const name of Object.keys(PINNED))
       for (const [, label = ""] of pub(`reference/${name}/index.html`).matchAll(
-        /<p class="ca-label" data-label="([^"]*)"/g,
+        /<p class="co-label" data-label="([^"]*)"/g,
       ))
         labels[label] = (labels[label] ?? 0) + 1;
     expect(labels).toEqual({
@@ -486,50 +486,50 @@ describe("reference layout", () => {
     });
 
     const checks = pub("reference/checks/index.html");
-    expect(checks).toMatch(/<main id="content" class="[^"]*\bca-ref\b/);
+    expect(checks).toMatch(/<main id="content" class="[^"]*\bco-ref\b/);
     // Hextra's attribute order: the search index splits pages on `<hN data-hextra-search-id="…"`
     expect(checks).toContain(
-      `<h2 data-hextra-search-id="require" class="ca-entry">`,
+      `<h2 data-hextra-search-id="require" class="co-entry">`,
     );
     // a linked type keeps its link; the <code> wrapper is dropped
     expect(checks).toContain(
-      `<code class="ca-name">scope</code><span class="ca-type"><a href="/reference/access-client/#scoperef">ScopeRef&lt;K&gt;</a></span><span class="ca-qual ca-required">required</span>`,
+      `<code class="co-name">scope</code><span class="co-type"><a href="/reference/access-client/#scoperef">ScopeRef&lt;K&gt;</a></span><span class="co-qual co-required">required</span>`,
     );
     // a nested row under an optional object
     expect(checks).toContain(
-      `<code class="ca-name">opts</code><span class="ca-type"><a href="#checkoptions">CheckOptions</a></span><span class="ca-qual">optional</span></span><ul>\n<li class="ca-row"><span class="ca-row-head"><code class="ca-name">freshWithin</code>`,
+      `<code class="co-name">opts</code><span class="co-type"><a href="#checkoptions">CheckOptions</a></span><span class="co-qual">optional</span></span><ul>\n<li class="co-row"><span class="co-row-head"><code class="co-name">freshWithin</code>`,
     );
     // a text-only label keeps its text, with no list of its own
     expect(checks).toContain(
-      `<p class="ca-label" data-label="Parameters">Parameters</p><p>as <a href="#require"><code>require</code></a>.</p>`,
+      `<p class="co-label" data-label="Parameters">Parameters</p><p>as <a href="#require"><code>require</code></a>.</p>`,
     );
     expect(checks).toContain(
-      `<p class="ca-label" data-label="Returns">Returns</p><p><code>Promise&lt;CheckResult&gt;</code>`,
+      `<p class="co-label" data-label="Returns">Returns</p><p><code>Promise&lt;CheckResult&gt;</code>`,
     );
     expect(checks).toContain(
-      `<li class="ca-row ca-def"><span class="ca-row-head"><code>Not allowed</code></span>`,
+      `<li class="co-row co-def"><span class="co-row-head"><code>Not allowed</code></span>`,
     );
 
-    // ", default X" becomes ca-default, a word default too
+    // ", default X" becomes co-default, a word default too
     expect(pub("reference/policy/index.html")).toContain(
-      `<code class="ca-name">ceiling</code><span class="ca-type">&quot;inclusive&quot; | &quot;strict&quot;</span><span class="ca-default">default <code>&quot;inclusive&quot;</code></span></span>Whether`,
+      `<code class="co-name">ceiling</code><span class="co-type">&quot;inclusive&quot; | &quot;strict&quot;</span><span class="co-default">default <code>&quot;inclusive&quot;</code></span></span>Whether`,
     );
     const invitations = pub("reference/invitations/index.html");
     expect(invitations).toContain(
-      `<code class="ca-name">expiresInMs</code><span class="ca-type">number</span><span class="ca-default">default seven days</span></span>How long`,
+      `<code class="co-name">expiresInMs</code><span class="co-type">number</span><span class="co-default">default seven days</span></span>How long`,
     );
     // a conditional "Defaults to X when …" stays in the prose
     const bind = invitations.match(
-      /<code class="ca-name">bind<\/code>[\s\S]*?<\/li>/,
+      /<code class="co-name">bind<\/code>[\s\S]*?<\/li>/,
     )?.[0];
-    expect(bind).toContain(`<span class="ca-qual">optional</span>`);
-    expect(bind).not.toContain("ca-default");
+    expect(bind).toContain(`<span class="co-qual">optional</span>`);
+    expect(bind).not.toContain("co-default");
     expect(bind).toContain("Defaults to <code>&quot;email&quot;</code> when");
     // so does one that isn't the opening sentence
     const reachFrom = pub("reference/access-client/index.html").match(
-      /<code class="ca-name">reachFrom<\/code>[\s\S]*?<\/li>/,
+      /<code class="co-name">reachFrom<\/code>[\s\S]*?<\/li>/,
     )?.[0];
-    expect(reachFrom).not.toContain("ca-default");
+    expect(reachFrom).not.toContain("co-default");
     expect(reachFrom).toContain(
       "Defaults to <code>&quot;platform&quot;</code>.",
     );
@@ -539,12 +539,12 @@ describe("reference layout", () => {
       "get-started/first-check/index.html",
     ]) {
       const html = pub(path);
-      for (const name of ["ca-ref", "ca-entry", "ca-label", "ca-row"])
+      for (const name of ["co-ref", "co-entry", "co-label", "co-row"])
         expect(html).not.toContain(name);
     }
 
     // the landing page keeps its lists as written: no rows
-    expect(pub("reference/index.html")).not.toContain("ca-row");
+    expect(pub("reference/index.html")).not.toContain("co-row");
 
     // each entry's search fragment stops at its own end, never running on into the next
     // entry's name (what happens when the heading marker is missed)
@@ -563,7 +563,7 @@ describe("reference layout", () => {
 
     const md = pub("reference/checks/index.md");
     expect(md).toContain("**Parameters:**");
-    expect(md).not.toContain("ca-");
+    expect(md).not.toContain("co-");
   });
 
   /** The sidebar's `<ul>` whose class list has `cls`, nested lists and all. */
@@ -585,15 +585,15 @@ describe("reference layout", () => {
   const anchor = (html: string, href: string) =>
     new RegExp(`<a\\s[^>]*href="${href}"[^>]*>`).exec(html)?.[0] ?? "";
 
-  test("the reference has its own sidebar; the docs sidebar links to it once (pinned convex-access commit)", () => {
+  test("the reference has its own sidebar; the docs sidebar links to it once (pinned convex-objects commit)", () => {
     const checks = pub("reference/checks/index.html");
     const desktop = sidebarList(checks, "hx:max-md:hidden");
-    expect(desktop).toMatch(/^<ul class="[^"]*\bca-ref-side\b/);
+    expect(desktop).toMatch(/^<ul class="[^"]*\bco-ref-side\b/);
     expect(desktop).toMatch(
       /href="\/get-started\/"[^>]*>\s*<span[^>]*>‹ Docs</,
     );
     expect(desktop).toContain("API reference");
-    expect(checks).toContain("ca-ref-back");
+    expect(checks).toContain("co-ref-back");
     expect(desktop).toMatch(
       /href="\/reference\/"[^>]*>\s*<span[^>]*>Overview</,
     );
@@ -629,10 +629,10 @@ describe("reference layout", () => {
     expect(desktop).toMatch(
       /href="#callerchecks"[^>]*>\s*<code>CallerChecks<\/code>/,
     );
-    expect(desktop).toMatch(/<ul class="ca-ref-entries">/);
-    expect(anchor(desktop, "#require")).toContain("ca-ref-entry");
-    // convex-access's entries are all level 2: no sub-entries
-    expect(desktop).not.toContain("ca-ref-entry-sub");
+    expect(desktop).toMatch(/<ul class="co-ref-entries">/);
+    expect(anchor(desktop, "#require")).toContain("co-ref-entry");
+    // convex-objects's entries are all level 2: no sub-entries
+    expect(desktop).not.toContain("co-ref-entry-sub");
     expect(anchor(desktop, "/reference/checks/")).toContain(
       "hextra-sidebar-active-item",
     );
@@ -645,20 +645,20 @@ describe("reference layout", () => {
       pub("reference/system/index.html"),
       "hx:max-md:hidden",
     );
-    expect(system.match(/class="[^"]*\bca-ref-entry\b/g)).toHaveLength(23);
+    expect(system.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(23);
     expect(system).toMatch(
       /href="#systemaccesstransferownership"[^>]*>\s*<code>SystemAccess\.transferOwnership<\/code>/,
     );
 
     const mobile = sidebarList(checks, "hx:md:hidden");
-    expect(mobile).toMatch(/^<ul class="[^"]*\bca-ref-side\b/);
+    expect(mobile).toMatch(/^<ul class="[^"]*\bco-ref-side\b/);
     for (const link of ["/get-started/", "/reference/", "/changelog/"])
       expect(mobile).toContain(`href="${link}"`);
     expect(mobile).not.toContain(`href="/guides/"`);
     expect(mobile).toMatch(/href="#require"[^>]*>\s*<code>require<\/code>/);
 
     const docs = sidebarList(pub("grants/index.html"), "hx:max-md:hidden");
-    expect(docs).not.toContain("ca-ref-side");
+    expect(docs).not.toContain("co-ref-side");
     expect(docs.split(`href="/reference/"`)).toHaveLength(2);
     expect(docs).not.toContain(`href="/reference/checks/"`);
     const ref = docs.indexOf(`href="/reference/"`);
@@ -672,12 +672,12 @@ describe("reference layout", () => {
     expect(docs).toContain(`href="/providers/moving-between-providers/"`);
   });
 
-  test("the real homepage and llms.txt: every link resolves, no demo, no guides (pinned convex-access commit)", () => {
+  test("the real homepage and llms.txt: every link resolves, no demo, no guides (pinned convex-objects commit)", () => {
     const links = checkLinks(join(built.site, "public"));
     expect(links.out).toStartWith("ok:");
     expect(links.code).toBe(0);
 
-    // S3: no demo button or link until the demo exists, and convex-access has no guides
+    // S3: no demo button or link until the demo exists, and convex-objects has no guides
     const home = pub("index.html");
     expect(home).not.toMatch(/demo/i);
     expect(home).not.toMatch(/href="[^"]*\/guides\//);
@@ -685,10 +685,10 @@ describe("reference layout", () => {
 
     // the agent block names this package and an example markdown copy that is built
     const llms = pub("llms.txt");
-    expect(llms).toContain("`@sayedhfatimi/convex-access`");
+    expect(llms).toContain("`@sayedhfatimi/convex-objects`");
     expect(llms).toContain("`defineAccess`");
     expect(llms).toContain(
-      "https://convex-access.dev/reference/checks/index.md",
+      "https://convex-objects.dev/reference/checks/index.md",
     );
     expect(
       existsSync(join(built.site, "public/reference/checks/index.md")),
@@ -722,7 +722,7 @@ describe("reference layout", () => {
           "",
         ].join("\n"),
       });
-      const { code, out, site } = build({ CA_REF: "main", CA_REPO: repo });
+      const { code, out, site } = build({ CO_REF: "main", CO_REPO: repo });
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const checks = readFileSync(
@@ -730,13 +730,13 @@ describe("reference layout", () => {
         "utf8",
       );
       expect(checks).toContain(
-        `<code class="ca-name">factor</code><span class="ca-type">number</span><span class="ca-default">default 1.5</span></span>How much to back off.`,
+        `<code class="co-name">factor</code><span class="co-type">number</span><span class="co-default">default 1.5</span></span>How much to back off.`,
       );
       expect(checks).toContain(
-        `<code class="ca-name">ratio</code><span class="ca-type">number</span><span class="ca-default">default 0.25</span><span class="ca-qual">optional</span></span>The share kept.`,
+        `<code class="co-name">ratio</code><span class="co-type">number</span><span class="co-default">default 0.25</span><span class="co-qual">optional</span></span>The share kept.`,
       );
       expect(checks).toContain("<li><code>mode</code> (see below</li>");
-      expect(checks).not.toContain(`<code class="ca-name">mode</code>`);
+      expect(checks).not.toContain(`<code class="co-name">mode</code>`);
     },
     { timeout: 60_000 },
   );
@@ -759,7 +759,7 @@ describe("reference layout", () => {
           "",
         ].join("\n"),
       });
-      const { code, out, site } = build({ CA_REF: "main", CA_REPO: repo });
+      const { code, out, site } = build({ CO_REF: "main", CO_REPO: repo });
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       expect(checkReference(join(site, "public"))).toEqual([]);
@@ -773,7 +773,7 @@ describe("reference layout", () => {
         ["Page<Item & Meta>", "Page&lt;Item &amp; Meta&gt;"],
       ]) {
         const id = new RegExp(
-          `<h[23] data-hextra-search-id="([^"]+)" class="ca-entry"><code>${html}</code>`,
+          `<h[23] data-hextra-search-id="([^"]+)" class="co-entry"><code>${html}</code>`,
         ).exec(policy)?.[1];
         expect(id).toBeDefined();
         expect(desktop).toMatch(
@@ -784,10 +784,10 @@ describe("reference layout", () => {
       expect(desktop).not.toContain("&amp;lt;");
       expect(desktop).not.toContain("&amp;amp;");
       // a level-3 entry is a sub-entry
-      const sub = /<h3 data-hextra-search-id="([^"]+)" class="ca-entry">/.exec(
+      const sub = /<h3 data-hextra-search-id="([^"]+)" class="co-entry">/.exec(
         policy,
       )?.[1];
-      expect(anchor(desktop, `#${sub}`)).toContain("ca-ref-entry-sub");
+      expect(anchor(desktop, `#${sub}`)).toContain("co-ref-entry-sub");
     },
     { timeout: 60_000 },
   );
@@ -832,7 +832,7 @@ describe("descriptions", () => {
         ].join("\n"),
         "docs/staff-reach.md": `# Staff reach\n\n${long}\n`,
       });
-      const { code, out, site } = build({ CA_REF: "main", CA_REPO: repo });
+      const { code, out, site } = build({ CO_REF: "main", CO_REPO: repo });
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const description = (path: string) =>
@@ -854,7 +854,7 @@ describe("descriptions", () => {
       expect(cut).toEndWith("…");
       expect(cut.length).toBeLessThanOrEqual(200);
       expect(description("changelog")).toBe(
-        "Every convex-access release and what changed.",
+        "Every convex-objects release and what changed.",
       );
     },
     { timeout: 60_000 },
@@ -869,8 +869,8 @@ describe("analytics", () => {
         "docs/grants.md": "# Grants\n",
       });
       const { code, out, site } = build({
-        CA_REF: "main",
-        CA_REPO: repo,
+        CO_REF: "main",
+        CO_REPO: repo,
         HUGO_CF_BEACON_TOKEN: "t0ken",
       });
       expect(out).not.toContain("ERROR");
@@ -911,7 +911,7 @@ describe("pages for AI coding assistants", () => {
           "",
         ].join("\n"),
       });
-      const { code, out, site } = build({ CA_REF: "main", CA_REPO: repo });
+      const { code, out, site } = build({ CO_REF: "main", CO_REPO: repo });
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
       const pub = (path: string) =>
@@ -920,7 +920,7 @@ describe("pages for AI coding assistants", () => {
       // llms.txt: title, summary, then one entry per page
       const llms = pub("llms.txt");
       const lines = llms.split("\n");
-      expect(lines[0]).toBe("# convex-access");
+      expect(lines[0]).toBe("# convex-objects");
       expect(lines[2]).toStartWith("> Access for Convex, any sign-in.");
       const entries = lines.filter((line) => line.startsWith("- ["));
       const pages = [
@@ -932,13 +932,13 @@ describe("pages for AI coding assistants", () => {
       expect(entries).toHaveLength(pages.length);
       // the title is nav.json's, not the page's own heading
       expect(llms).toContain(
-        "- [Your first check](https://convex-access.dev/get-started/first-check/index.md): A check asks one question.",
+        "- [Your first check](https://convex-objects.dev/get-started/first-check/index.md): A check asks one question.",
       );
       expect(llms).toContain("\n## Get started\n");
       // every entry's markdown copy is a built file; the homepage is not listed
       for (const entry of entries) {
         const url = entry.match(
-          /\]\(https:\/\/convex-access\.dev\/([^)]*)\)/,
+          /\]\(https:\/\/convex-objects\.dev\/([^)]*)\)/,
         )?.[1];
         expect(existsSync(join(site, "public", url ?? "missing"))).toBe(true);
       }
@@ -947,7 +947,8 @@ describe("pages for AI coding assistants", () => {
       // llms-full.txt: every title, in nav order, no homepage shortcodes
       const full = pub("llms-full.txt");
       const at = ["Get started", "Your first check", "Grants", "Changelog"].map(
-        (t) => full.indexOf(`\ntitle: "${t}"\nurl: https://convex-access.dev/`),
+        (t) =>
+          full.indexOf(`\ntitle: "${t}"\nurl: https://convex-objects.dev/`),
       );
       expect(at.every((i) => i > 0)).toBe(true);
       expect(at).toEqual([...at].sort((a, b) => a - b));
@@ -961,16 +962,16 @@ describe("pages for AI coding assistants", () => {
         /\]\((?!https?:\/\/)[^)#][^)]*\)/,
       );
       expect(md).toContain(
-        "](https://github.com/sayedhfatimi/convex-access/blob/main/example/convex/firstCheck.ts)",
+        "](https://github.com/sayedhfatimi/convex-objects/blob/main/example/convex/firstCheck.ts)",
       );
-      expect(md).toContain("](https://convex-access.dev/grants/#time-limits)");
-      expect(md).toContain("](https://convex-access.dev/get-started/)");
+      expect(md).toContain("](https://convex-objects.dev/grants/#time-limits)");
+      expect(md).toContain("](https://convex-objects.dev/get-started/)");
       expect(md).toContain(
-        "](https://convex-access.dev/get-started/first-check/#top)",
+        "](https://convex-objects.dev/get-started/first-check/#top)",
       );
       expect(md).toContain("list[0](../not-a-link.md)");
       expect(full).toContain(
-        "](https://convex-access.dev/grants/#time-limits)",
+        "](https://convex-objects.dev/grants/#time-limits)",
       );
 
       // no feed (the fixture has no pages for the homepage's links, so check-links is not run here)
@@ -989,11 +990,11 @@ describe("homepage use cases", () => {
       });
       // a homepage of its own, so the test doesn't hang on the real homepage's copy
       const { code, out, site } = build(
-        { CA_REF: "main", CA_REPO: repo },
+        { CO_REF: "main", CO_REPO: repo },
         {
           "home/_index.md": [
             "---",
-            'title: "convex-access"',
+            'title: "convex-objects"',
             "layout: hextra-home",
             "---",
             "",
@@ -1029,7 +1030,7 @@ function git(repo: string, ...args: string[]): string {
   return run.stdout.toString();
 }
 
-/** A one-commit git repo (branch `main`) shaped like convex-access, plus `files`. */
+/** A one-commit git repo (branch `main`) shaped like convex-objects, plus `files`. */
 function fixtureRepo(files: Record<string, string>, version = "9.9.9"): string {
   const repo = fixture({
     "package.json": `{ "version": "${version}" }\n`,
@@ -1070,8 +1071,8 @@ describe("production ref", () => {
         "package.json": `{ "version": "6.6.6" }\n`,
       });
       const { code, out, site } = build({
-        CA_REF: "refs/tags/v1.0.0",
-        CA_REPO: repo,
+        CO_REF: "refs/tags/v1.0.0",
+        CO_REPO: repo,
       });
       expect(out).not.toContain("ERROR");
       expect(code).toBe(0);
@@ -1089,7 +1090,7 @@ describe("production ref", () => {
         "1.0.0\n",
       );
       expect(grants).toContain(
-        `<a href="https://github.com/sayedhfatimi/convex-access/tree/v1.0.0" target="_blank" rel="noreferrer">Docs for v1.0.0</a>`,
+        `<a href="https://github.com/sayedhfatimi/convex-objects/tree/v1.0.0" target="_blank" rel="noreferrer">Docs for v1.0.0</a>`,
       );
     },
     { timeout: 60_000 },
@@ -1103,8 +1104,8 @@ describe("production ref", () => {
       });
       branchWith(repo, "v2.0.0", { "x.txt": "x\n" });
       const { code, out, site } = build({
-        CA_REF: "refs/tags/v2.0.0",
-        CA_REPO: repo,
+        CO_REF: "refs/tags/v2.0.0",
+        CO_REPO: repo,
       });
       expect(code).not.toBe(0);
       // the fetch failed, not something later (a missing Hugo would also exit non-zero)
@@ -1114,9 +1115,9 @@ describe("production ref", () => {
     { timeout: 60_000 },
   );
 
-  test("a CA_REF that isn't a ref name is refused before any fetch", () => {
+  test("a CO_REF that isn't a ref name is refused before any fetch", () => {
     for (const ref of ["--upload-pack=touch x", "main:main", "+main", "v1^"]) {
-      const { code, out } = build({ CA_REF: ref, CA_REPO: "/nonexistent" });
+      const { code, out } = build({ CO_REF: ref, CO_REPO: "/nonexistent" });
       expect(code).not.toBe(0);
       expect(out).toContain("is not a branch or tag name");
     }
@@ -1131,10 +1132,10 @@ describe("preview builds", () => {
         "docs/get-started/README.md": "# Get started\n\nInstall, then check.\n",
         "docs/grants.md": "# Grants\n\nA grant lends a role.\n",
       });
-      const base = "https://docs-convex-access-site.example.workers.dev/";
+      const base = "https://docs-convex-objects-site.example.workers.dev/";
       const { code, out, site } = build({
-        CA_REF: "main",
-        CA_REPO: repo,
+        CO_REF: "main",
+        CO_REPO: repo,
         PREVIEW_BASE_URL: base,
       });
       expect(out).not.toContain("ERROR");
@@ -1144,9 +1145,9 @@ describe("preview builds", () => {
       const grants = pub("grants/index.html");
       expect(grants).toContain(`<link rel="canonical" href="${base}grants/"`);
       expect(grants).toContain(
-        `<meta property="og:image" content="${base}brand/convex-access-og-light.png">`,
+        `<meta property="og:image" content="${base}brand/convex-objects-og-light.png">`,
       );
-      expect(grants).not.toContain("https://convex-access.dev/");
+      expect(grants).not.toContain("https://convex-objects.dev/");
       expect(pub("llms.txt")).toContain(`${base}grants/index.md`);
       expect(pub("_headers")).toEndWith("/*\n  X-Robots-Tag: noindex\n");
       expect(pub("_headers")).toContain("/*.md\n");
@@ -1157,8 +1158,8 @@ describe("preview builds", () => {
   test("a PREVIEW_BASE_URL without https:// or the trailing slash is refused", () => {
     for (const url of ["http://x.example/", "https://x.example"]) {
       const { code, out } = build({
-        CA_REF: "main",
-        CA_REPO: "/nonexistent",
+        CO_REF: "main",
+        CO_REPO: "/nonexistent",
         PREVIEW_BASE_URL: url,
       });
       expect(code).not.toBe(0);
@@ -1175,7 +1176,7 @@ describe("resolve-version", () => {
     if (registry !== undefined)
       writeFileSync(join(dir, "latest.json"), registry);
     const run = Bun.spawnSync([join(root, "scripts/resolve-version.sh")], {
-      env: { ...process.env, NPM_LATEST_URL: url, CA_REPO: repo },
+      env: { ...process.env, NPM_LATEST_URL: url, CO_REPO: repo },
     });
     return {
       code: run.exitCode,
@@ -1202,8 +1203,8 @@ describe("resolve-version", () => {
       const proc = Bun.spawn([join(root, "scripts/resolve-version.sh")], {
         env: {
           ...process.env,
-          NPM_LATEST_URL: `http://127.0.0.1:${server.port}/@sayedhfatimi%2fconvex-access/latest`,
-          CA_REPO: repo,
+          NPM_LATEST_URL: `http://127.0.0.1:${server.port}/@sayedhfatimi%2fconvex-objects/latest`,
+          CO_REPO: repo,
         },
         stdout: "pipe",
         stderr: "pipe",
@@ -1227,7 +1228,7 @@ describe("resolve-version", () => {
 
   test("prints v<version> when the tag exists", () => {
     const { code, stdout } = resolve(
-      `{"name":"@sayedhfatimi/convex-access","version":"1.2.3"}`,
+      `{"name":"@sayedhfatimi/convex-objects","version":"1.2.3"}`,
       tagged(),
     );
     expect(code).toBe(0);
@@ -1271,7 +1272,7 @@ describe("resolve-version", () => {
   test("prints v<version> when the registry answers 200 over HTTP", async () => {
     const { code, stdout } = await resolveHttp(
       200,
-      `{"name":"@sayedhfatimi/convex-access","version":"1.2.3"}`,
+      `{"name":"@sayedhfatimi/convex-objects","version":"1.2.3"}`,
       tagged(),
     );
     expect(code).toBe(0);
@@ -1304,7 +1305,7 @@ describe("resolve-version", () => {
     const repo = fixtureRepo({}, "0.0.0-stage");
     git(repo, "tag", "-a", "v0.0.0-stage", "-m", "x"); // even with a tag of that name
     const { code, stdout, stderr } = resolve(
-      `{"name":"@sayedhfatimi/convex-access","version":"0.0.0-stage"}`,
+      `{"name":"@sayedhfatimi/convex-objects","version":"0.0.0-stage"}`,
       repo,
     );
     expect(code).toBe(3);

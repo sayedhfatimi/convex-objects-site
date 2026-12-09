@@ -1,4 +1,4 @@
-/* convex-access.dev: Hextra in the Valeon palette (from the dev-vault reader's custom.css), plus the
+/* convex-objects.dev: Hextra in the Valeon palette (from the dev-vault reader's custom.css), plus the
    homepage and footer. Colours are the Valeon UI tokens (valeon-org ui/src/styles/globals.css),
    mapped onto the theme's variables: primary = Valeon deep green (light) / gold (dark), the
    theme's grey and neutral scales re-tinted to Valeon's green-grey, page background = Valeon
@@ -7,7 +7,7 @@
    breadcrumb text) are darker in light mode (hsl 145 18% 36%, was 45%) and lighter in dark mode
    (55%, was 52%), so that text clears WCAG AA 4.5:1 on the page, hover and footer backgrounds:
    light ≥ 4.96:1, dark ≥ 4.92:1.
-   API reference (the block at the end): --ca-error is hsl(0 55% 38%) in light mode, 7.24:1 on
+   API reference (the block at the end): --co-error is hsl(0 55% 38%) in light mode, 7.24:1 on
    --valeon-bg, and hsl(0 70% 72%) in dark mode, 6.73:1 on its dark --valeon-bg. The other text
    colours it adds on the page background: gray-600 / gray-300 types 6.32:1 / 8.37:1, gray-900 /
    gray-50 names 15.36:1 / 14.95:1, primary "required" 8.00:1 / 9.00:1, gray-500 defaults and
@@ -111,63 +111,63 @@
 /* ---- homepage (home/_index.md) and footer (layouts/_partials/custom/footer.html) ----
    Rules for the same element run from low to high specificity (Biome's noDescendingSpecificity). */
 
-.ca-home {
+.co-home {
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
 }
-.ca-hero {
+.co-hero {
   max-width: 48rem;
 }
-.ca-hero-lead {
+.co-hero-lead {
   margin-top: 1rem;
 }
-.ca-install {
+.co-install {
   margin-top: 1.5rem;
   max-width: 32rem;
 }
-.ca-install pre {
+.co-install pre {
   overflow-x: auto;
 }
 /* Goldmark wraps the two hero buttons in one <p> */
-.ca-ctas {
+.co-ctas {
   margin-top: 1.5rem;
 }
-.ca-ctas p {
+.co-ctas p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.ca-section {
+.co-section {
   margin-top: 4rem;
 }
-.ca-section-lead {
+.co-section-lead {
   margin: 0.25rem 0 1.5rem;
   max-width: 48rem;
   color: var(--hx-color-gray-600);
 }
-.ca-docs-cta {
+.co-docs-cta {
   margin-top: 4rem;
 }
-.ca-footer {
+.co-footer {
   padding: 2rem 0;
   font-size: 0.875rem;
 }
-.ca-footer-commits {
+.co-footer-commits {
   font-size: 0.75rem;
 }
-.ca-footer-valeon {
+.co-footer-valeon {
   margin-top: 0.5rem;
   font-weight: 600;
 }
 
 /* card text a step darker than the theme's gray-500, as body text */
 .hextra-feature-card p,
-.ca-docs-cta p {
+.co-docs-cta p {
   color: var(--hx-color-gray-600);
 }
-.dark .ca-section-lead,
-.dark .ca-docs-cta p {
+.dark .co-section-lead,
+.dark .co-docs-cta p {
   color: var(--hx-color-gray-300);
 }
 .dark .hextra-feature-card p {
@@ -186,166 +186,166 @@
 }
 
 /* links. Use-case cards: the title is the link, so the text may hold links of its own */
-.ca-docs-cta a {
+.co-docs-cta a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.ca-use-case h3 a {
+.co-use-case h3 a {
   color: inherit;
   text-decoration: none;
 }
-.ca-use-case p a {
+.co-use-case p a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.ca-footer a:hover {
+.co-footer a:hover {
   text-decoration: underline;
 }
-.ca-use-case h3 a:hover {
+.co-use-case h3 a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.ca-use-case h3 a::after {
+.co-use-case h3 a::after {
   content: " →"; /* for browsers without alt text in content */
   /* biome-ignore lint/suspicious/noDuplicateProperties: the line above is this one's fallback */
   content: " →" / "";
   color: var(--valeon-accent);
 }
-.ca-use-case:has(h3 a:hover) {
+.co-use-case:has(h3 a:hover) {
   border-color: var(--valeon-accent);
 }
 
 /* the second call to action, outlined instead of filled (unlayered, so it beats the theme's utilities) */
-.ca-ctas p > :last-child {
+.co-ctas p > :last-child {
   background: transparent;
   color: inherit;
   box-shadow: inset 0 0 0 1px var(--hx-color-gray-300);
 }
-.dark .ca-ctas p > :last-child {
+.dark .co-ctas p > :last-child {
   box-shadow: inset 0 0 0 1px var(--hx-color-gray-700);
 }
-.ca-ctas p > :last-child:hover {
+.co-ctas p > :last-child:hover {
   box-shadow: inset 0 0 0 1px var(--valeon-accent);
 }
 
 /* ---- API reference (layouts/_partials/reference/*) ----
-   Dense parameter lists. <main> carries .ca-ref; Hextra's .content div is inside it; the sidebar
-   (.ca-ref-side) is outside it. Tokens are set for both modes because the theme's gray scale
+   Dense parameter lists. <main> carries .co-ref; Hextra's .content div is inside it; the sidebar
+   (.co-ref-side) is outside it. Tokens are set for both modes because the theme's gray scale
    flips (gray-900 is the dark end in light mode, the light end's inverse in dark mode). */
 :root {
-  --ca-error: hsl(0 55% 38%);
-  --ca-ink: var(--hx-color-gray-900);
-  --ca-rule: var(--hx-color-gray-200);
-  --ca-type: var(--hx-color-gray-600);
-  --ca-required: hsl(
+  --co-error: hsl(0 55% 38%);
+  --co-ink: var(--hx-color-gray-900);
+  --co-rule: var(--hx-color-gray-200);
+  --co-type: var(--hx-color-gray-600);
+  --co-required: hsl(
     var(--primary-hue) var(--primary-saturation) var(--primary-lightness)
   );
 }
 .dark {
-  --ca-error: hsl(0 70% 72%);
-  --ca-ink: var(--hx-color-gray-50);
-  --ca-rule: var(--hx-color-gray-800);
-  --ca-type: var(--hx-color-gray-300);
+  --co-error: hsl(0 70% 72%);
+  --co-ink: var(--hx-color-gray-50);
+  --co-rule: var(--hx-color-gray-800);
+  --co-type: var(--hx-color-gray-300);
 }
 
-/* sidebar: back link, title, entries (the sidebar is outside .ca-ref) */
-.ca-ref-side > .ca-ref-back a[href] {
+/* sidebar: back link, title, entries (the sidebar is outside .co-ref) */
+.co-ref-side > .co-ref-back a[href] {
   font-size: 0.8125rem;
   color: var(--hx-color-gray-500);
 }
 /* the colour above beats the theme's hover class, so the hover is set here (as the entries') */
-.ca-ref-side > .ca-ref-back a[href]:hover {
-  color: var(--ca-ink);
+.co-ref-side > .co-ref-back a[href]:hover {
+  color: var(--co-ink);
 }
-.ca-ref-side > li > span {
+.co-ref-side > li > span {
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--hx-color-gray-500);
 }
-.ca-ref-entries {
+.co-ref-entries {
   margin: 0.25rem 0 0.5rem 0.75rem;
   border-left: 1px solid var(--hx-color-gray-200);
 }
-.dark .ca-ref-entries {
+.dark .co-ref-entries {
   border-left-color: var(--hx-color-gray-800);
 }
-.ca-ref-entry {
+.co-ref-entry {
   display: block;
   padding: 0.25rem 0.5rem;
   font-size: 0.8125rem;
   color: var(--hx-color-gray-500);
 }
-.ca-ref-entry:hover {
-  color: var(--ca-ink);
+.co-ref-entry:hover {
+  color: var(--co-ink);
 }
-.ca-ref-entry:focus-visible {
-  outline: 2px solid var(--ca-required);
+.co-ref-entry:focus-visible {
+  outline: 2px solid var(--co-required);
   outline-offset: -2px;
   border-radius: 0.25rem;
 }
-.ca-ref-side .ca-ref-entry code {
+.co-ref-side .co-ref-entry code {
   padding: 0;
   border: 0;
   background: none;
   font-size: inherit;
   color: inherit;
 }
-.ca-ref-entry-sub {
+.co-ref-entry-sub {
   padding-left: 1.25rem;
 }
 
 /* content */
-.ca-ref .content {
+.co-ref .content {
   font-size: 0.9375rem;
   line-height: 1.6;
 }
-.ca-ref .content h1 {
+.co-ref .content h1 {
   font-size: 1.875rem;
 }
-.ca-ref .content p {
+.co-ref .content p {
   margin-top: 0.5rem;
 }
 
 /* entry headings: a heavy rule between entries, a lighter one between sub-entries */
-.ca-ref .content h2.ca-entry {
+.co-ref .content h2.co-entry {
   margin-top: 3rem;
   padding-top: 0.875rem;
   border-top: 2px solid var(--hx-color-gray-200);
   font-size: 1.25rem;
 }
-.dark .ca-ref .content h2.ca-entry {
+.dark .co-ref .content h2.co-entry {
   border-top-color: var(--hx-color-gray-800);
 }
-.ca-ref .content h3.ca-entry {
+.co-ref .content h3.co-entry {
   margin-top: 2.25rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--hx-color-gray-200);
   font-size: 1.0625rem;
 }
-.dark .ca-ref .content h3.ca-entry {
+.dark .co-ref .content h3.co-entry {
   border-top-color: var(--hx-color-gray-800);
 }
-.ca-ref .content .ca-entry code {
+.co-ref .content .co-entry code {
   padding: 0;
   border: 0;
   background: none;
   font-size: inherit;
   font-weight: 700;
-  color: var(--ca-ink);
+  color: var(--co-ink);
 }
 
 /* the signature wraps instead of scrolling sideways */
-.ca-ref .content .ca-entry + .hextra-code-block {
+.co-ref .content .co-entry + .hextra-code-block {
   margin-top: 0.625rem;
 }
-.ca-ref .content .ca-entry + .hextra-code-block pre {
+.co-ref .content .co-entry + .hextra-code-block pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.ca-ref .content .ca-label {
+.co-ref .content .co-label {
   margin: 1.25rem 0 0.25rem;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -353,94 +353,94 @@
   text-transform: uppercase;
   color: var(--hx-color-gray-500);
 }
-.ca-ref .content .ca-label + p {
+.co-ref .content .co-label + p {
   margin-top: 0;
 }
 
 /* rows */
-.ca-ref .content ul:has(> li.ca-row) {
+.co-ref .content ul:has(> li.co-row) {
   margin: 0.25rem 0 0;
   padding: 0;
   list-style: none;
 }
-.ca-ref .content li.ca-row {
+.co-ref .content li.co-row {
   margin: 0;
   padding: 0.5rem 0;
-  border-top: 1px solid var(--ca-rule);
+  border-top: 1px solid var(--co-rule);
 }
-.ca-ref .content li.ca-row:first-child {
+.co-ref .content li.co-row:first-child {
   border-top: 0;
 }
 /* a plain item in a list of rows (a multi-name bullet, prose) has lost its bullet with the
    rest of the list: it gets the row's spacing and rule, so it never reads as part of the row
-   above it (--ca-rule is set for both modes) */
-.ca-ref .content ul:has(> li.ca-row) > li:not(.ca-row) {
+   above it (--co-rule is set for both modes) */
+.co-ref .content ul:has(> li.co-row) > li:not(.co-row) {
   margin: 0;
   padding: 0.5rem 0;
-  border-top: 1px solid var(--ca-rule);
+  border-top: 1px solid var(--co-rule);
 }
-.ca-ref .content ul:has(> li.ca-row) > li:not(.ca-row):first-child {
+.co-ref .content ul:has(> li.co-row) > li:not(.co-row):first-child {
   border-top: 0;
 }
-.ca-ref .content li.ca-row > ul {
+.co-ref .content li.co-row > ul {
   margin: 0.5rem 0 0.25rem;
   padding: 0 0.875rem;
-  border: 1px solid var(--ca-rule);
+  border: 1px solid var(--co-rule);
   border-radius: 0.5rem;
 }
-.ca-ref .content .ca-row-head {
+.co-ref .content .co-row-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.125rem 0.5rem;
   font-family: var(--hx-font-mono, ui-monospace, monospace);
   font-size: 0.8125rem;
-  color: var(--ca-ink);
+  color: var(--co-ink);
 }
-.ca-ref .content .ca-row-head code {
+.co-ref .content .co-row-head code {
   padding: 0;
   border: 0;
   background: none;
   font-size: inherit;
   color: inherit;
 }
-.ca-ref .content .ca-name {
+.co-ref .content .co-name {
   font-weight: 700;
 }
-.ca-ref .content .ca-name::after {
+.co-ref .content .co-name::after {
   content: ":"; /* for browsers without alt text in content */
   /* biome-ignore lint/suspicious/noDuplicateProperties: the line above is this one's fallback */
   content: ":" / "";
 }
-.ca-ref .content .ca-type {
-  color: var(--ca-type);
+.co-ref .content .co-type {
+  color: var(--co-type);
 }
-.ca-ref .content .ca-type a {
+.co-ref .content .co-type a {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--hx-color-gray-400);
   text-underline-offset: 2px;
 }
-.ca-ref .content .ca-type a:hover {
+.co-ref .content .co-type a:hover {
   text-decoration-color: currentcolor;
 }
-.ca-ref .content .ca-default {
+.co-ref .content .co-default {
   font-size: 0.75rem;
   color: var(--hx-color-gray-500);
 }
-.ca-ref .content .ca-qual {
+.co-ref .content .co-qual {
   margin-left: auto;
   font-size: 0.6875rem;
   color: var(--hx-color-gray-500);
 }
-.ca-ref .content .ca-qual.ca-required {
+.co-ref .content .co-qual.co-required {
   font-weight: 600;
-  color: var(--ca-required);
+  color: var(--co-required);
 }
 
 /* the error terms of Errors lists, in the error colour (the rest of the definition lists keep the name colour) */
-.ca-ref .content [data-label="Errors"] + ul .ca-def > .ca-row-head,
-.ca-ref .content [data-label="Errors"] + p + ul .ca-def > .ca-row-head {
+.co-ref .content [data-label="Errors"] + ul .co-def > .co-row-head,
+.co-ref .content [data-label="Errors"] + p + ul .co-def > .co-row-head {
   font-weight: 600;
-  color: var(--ca-error);
+  color: var(--co-error);
 }

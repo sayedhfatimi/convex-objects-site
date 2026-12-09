@@ -1,15 +1,15 @@
-{{- /* The footer on every page: which convex-access release these docs are for (data/build.json,
+{{- /* The footer on every page: which convex-objects release these docs are for (data/build.json,
        written by prepare-content.sh), when they were built, and from which commits. */ -}}
 {{- with hugo.Data.build -}}
-<div class="ca-footer">
+<div class="co-footer">
   <p>
-    <a href="https://github.com/sayedhfatimi/convex-access/tree/{{ .ref }}" target="_blank" rel="noreferrer">Docs for v{{ .version }}</a>
+    <a href="https://github.com/sayedhfatimi/convex-objects/tree/{{ .ref }}" target="_blank" rel="noreferrer">Docs for v{{ .version }}</a>
     · built {{ .builtAt }}
-    <small class="ca-footer-commits">
-      · convex-access <a href="https://github.com/sayedhfatimi/convex-access/commit/{{ .commit }}" target="_blank" rel="noreferrer"><code>{{ substr .commit 0 7 }}</code></a>
+    <small class="co-footer-commits">
+      · convex-objects <a href="https://github.com/sayedhfatimi/convex-objects/commit/{{ .commit }}" target="_blank" rel="noreferrer"><code>{{ substr .commit 0 7 }}</code></a>
       · site <code>{{ substr .siteCommit 0 7 }}</code>
     </small>
   </p>
-  <p class="ca-footer-valeon">A Valeon project</p>
+  <p class="co-footer-valeon">A Valeon project</p>
 </div>
 {{- end -}}
