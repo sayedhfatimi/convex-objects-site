@@ -563,7 +563,7 @@ describe("reference layout", () => {
 
     const md = pub("reference/checks/index.md");
     expect(md).toContain("**Parameters:**");
-    expect(md).not.toContain("co-");
+    expect(md).not.toContain(`class="co-`); // the site's classes stay out of the markdown copy; prose may say "co-"
   });
 
   /** The sidebar's `<ul>` whose class list has `cls`, nested lists and all. */
