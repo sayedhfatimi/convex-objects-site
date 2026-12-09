@@ -33,7 +33,13 @@ const PATTERNS: [string, RegExp][] = SIBLINGS.flatMap(([name, prefix]) => [
 ]);
 
 /** hits that are meant to stay: [file, a substring of the line]. Keep it short and explicit. */
-const ALLOWED: [string, string][] = [];
+const ALLOWED: [string, string][] = [
+  // the README says which commits of the sibling sites this one mirrors
+  [
+    "README.md",
+    `This site mirrors [${SIBLINGS[1][0]}-site](https://github.com/sayedhfatimi/${SIBLINGS[1][0]}-site) at \`c398fb7\` (itself [${SIBLINGS[0][0]}-site](https://github.com/sayedhfatimi/${SIBLINGS[0][0]}-site) at \`a987cc9\`)`,
+  ],
+];
 
 function trackedFiles(): string[] {
   const out = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: root });
