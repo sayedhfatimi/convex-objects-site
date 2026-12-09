@@ -115,12 +115,11 @@ const SITE_FILES = [
 ];
 
 /**
- * The convex-objects commit the reference layout tests build from GitHub: the core branch's
- * commit with the docs in the site's reference format. A SHA, not a branch, so the pinned counts
- * don't move when the branch does. Re-pin to the merged commit on `main` when the core PR merges,
- * then switch to `v0.1.0` once it is tagged.
+ * The convex-objects commit the reference layout tests build from GitHub: the core PR's merged
+ * commit on `main`. A SHA, not a branch, so the pinned counts don't move when `main` does.
+ * Switch to `v0.1.0` once it is tagged.
  */
-const CONTENT_REF = "1ed6131179c353a1877ff3423da5b793a6f5a261";
+const CONTENT_REF = "f8e97a132f02cd21c92b89c770b2d4cd67d66c41";
 
 /**
  * Runs scripts/build.sh in a temp copy of the site, so the repo's own src/, content/, public/,
@@ -370,7 +369,7 @@ const PINNED: Record<
     entries: 4,
     labels: 24,
     params: 32,
-    defs: 40,
+    defs: 41,
     defaults: 0,
     search: 5,
   },
@@ -386,7 +385,7 @@ const PINNED: Record<
     entries: 6,
     labels: 29,
     params: 21,
-    defs: 8,
+    defs: 9,
     defaults: 0,
     search: 7,
   },
