@@ -1,13 +1,13 @@
 ---
-title: "convex-access: Access for Convex, any sign-in"
+title: "convex-objects: Access for Convex, any sign-in"
 description: "Roles, memberships, invitations, time-limited grants and an audit trail for Convex, stored in your deployment, with any sign-in provider. Swap the provider, keep the user ids, and every role, membership and grant keeps working."
 layout: hextra-home
 toc: false
 ---
 
-<div class="ca-home">
+<div class="co-home">
 
-<div class="ca-hero">
+<div class="co-hero">
 
 {{< hextra/hero-badge link="/providers/" >}}
 Adapters for Clerk, WorkOS and Convex Auth&nbsp;→
@@ -17,7 +17,7 @@ Adapters for Clerk, WorkOS and Convex Auth&nbsp;→
 Access for Convex, any sign-in.
 {{< /hextra/hero-headline >}}
 
-<div class="ca-hero-lead">
+<div class="co-hero-lead">
 
 {{< hextra/hero-subtitle >}}
 Roles, memberships, invitations, time-limited grants and an audit trail for Convex, stored in your deployment, with **any sign-in provider**. Swap the provider, keep the user ids, and every role, membership and grant keeps working.
@@ -25,15 +25,15 @@ Roles, memberships, invitations, time-limited grants and an audit trail for Conv
 
 </div>
 
-<div class="ca-install">
+<div class="co-install">
 
 ```sh
-bun add @sayedhfatimi/convex-access
+bun add @sayedhfatimi/convex-objects
 ```
 
 </div>
 
-<div class="ca-ctas">
+<div class="co-ctas">
 
 {{< hextra/hero-button text="Get started" link="/get-started/" >}}
 {{< hextra/hero-button text="API reference" link="/reference/" >}}
@@ -42,13 +42,13 @@ bun add @sayedhfatimi/convex-access
 
 </div>
 
-<div class="ca-section">
+<div class="co-section">
 
 {{< hextra/hero-section >}}
 What it does
 {{< /hextra/hero-section >}}
 
-<p class="ca-section-lead">One client, built with <code>defineAccess</code> from the policy you write in code. No check takes a user id: the caller comes from <code>ctx.auth</code> through your sign-in adapter (or, for API keys and workers, from a credential your server verified), and anything your policy doesn't allow is denied.</p>
+<p class="co-section-lead">One client, built with <code>defineAccess</code> from the policy you write in code. No check takes a user id: the caller comes from <code>ctx.auth</code> through your sign-in adapter (or, for API keys and workers, from a credential your server verified), and anything your policy doesn't allow is denied.</p>
 
 {{< hextra/feature-grid >}}
   {{< hextra/feature-card
@@ -85,13 +85,13 @@ What it does
 
 </div>
 
-<div class="ca-section">
+<div class="co-section">
 
 {{< hextra/hero-section >}}
 What you can build
 {{< /hextra/hero-section >}}
 
-<p class="ca-section-lead">Each page shows the code. The component holds roles, memberships, grants and the audit trail, and never reads your app's own tables.</p>
+<p class="co-section-lead">Each page shows the code. The component holds roles, memberships, grants and the audit trail, and never reads your app's own tables.</p>
 
 {{< hextra/feature-grid >}}
   {{< use-case title="Support access and break-glass" link="/grants/" >}}
@@ -116,7 +116,7 @@ Key memberships by your own user id with `resolveSubject`, read both providers' 
 
 </div>
 
-<div class="ca-docs-cta">
+<div class="co-docs-cta">
 
 {{< hextra/hero-section heading="h3" >}}
 Read the docs
