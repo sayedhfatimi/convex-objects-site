@@ -115,11 +115,12 @@ const SITE_FILES = [
 ];
 
 /**
- * The convex-objects commit the reference layout tests build from GitHub: `main` with the docs in
- * the site's reference format. A SHA, not `main`, so the pinned counts don't move when `main`
- * does. Switch to `v0.1.0` once it is tagged.
+ * The convex-objects commit the reference layout tests build from GitHub: the core branch's
+ * commit with the docs in the site's reference format. A SHA, not a branch, so the pinned counts
+ * don't move when the branch does. Re-pin to the merged commit on `main` when the core PR merges,
+ * then switch to `v0.1.0` once it is tagged.
  */
-const CONTENT_REF = "ba7b83f17b26d5254b0f9fc8b69fc598d337ef64";
+const CONTENT_REF = "1ed6131179c353a1877ff3423da5b793a6f5a261";
 
 /**
  * Runs scripts/build.sh in a temp copy of the site, so the repo's own src/, content/, public/,
@@ -341,80 +342,22 @@ const PINNED: Record<
     search: number;
   }
 > = {
-  "access-client": {
-    entries: 12,
-    labels: 25,
-    params: 12,
-    defs: 6,
-    defaults: 0,
-    search: 13,
-  },
-  policy: {
-    entries: 14,
-    labels: 13,
-    params: 18,
-    defs: 8,
-    defaults: 2,
-    search: 15,
-  },
-  checks: {
-    entries: 12,
-    labels: 24,
-    params: 11,
-    defs: 17,
-    defaults: 0,
-    search: 13,
-  },
-  members: {
-    entries: 16,
-    labels: 37,
-    params: 30,
-    defs: 28,
-    defaults: 0,
-    search: 17,
-  },
-  invitations: {
-    entries: 10,
-    labels: 21,
-    params: 29,
-    defs: 27,
-    defaults: 1,
-    search: 11,
-  },
-  grants: {
-    entries: 7,
-    labels: 18,
-    params: 19,
-    defs: 13,
-    defaults: 1,
-    search: 8,
-  },
-  audit: { entries: 4, labels: 5, params: 3, defs: 10, defaults: 0, search: 5 },
-  system: {
-    entries: 23,
-    labels: 76,
-    params: 70,
-    defs: 51,
-    defaults: 2,
-    search: 24,
-  },
-  adapters: {
-    entries: 12,
-    labels: 19,
-    params: 9,
-    defs: 6,
-    defaults: 4,
-    search: 13,
-  },
-  "record-level": {
-    entries: 5,
-    labels: 4,
-    params: 4,
-    defs: 3,
+  "objects-client": {
+    entries: 4,
+    labels: 7,
+    params: 2,
+    defs: 9,
     defaults: 0,
     search: 6,
   },
-  errors: { entries: 3, labels: 2, params: 2, defs: 6, defaults: 0, search: 4 },
+  stores: {
+    entries: 23,
+    labels: 11,
+    params: 0,
+    defs: 0,
+    defaults: 0,
+    search: 24,
+  },
   mounting: {
     entries: 2,
     labels: 4,
@@ -422,6 +365,71 @@ const PINNED: Record<
     defs: 0,
     defaults: 0,
     search: 3,
+  },
+  uploads: {
+    entries: 4,
+    labels: 24,
+    params: 32,
+    defs: 40,
+    defaults: 0,
+    search: 5,
+  },
+  downloads: {
+    entries: 3,
+    labels: 18,
+    params: 12,
+    defs: 7,
+    defaults: 2,
+    search: 4,
+  },
+  register: {
+    entries: 6,
+    labels: 29,
+    params: 21,
+    defs: 8,
+    defaults: 0,
+    search: 7,
+  },
+  "server-side": {
+    entries: 5,
+    labels: 30,
+    params: 26,
+    defs: 17,
+    defaults: 2,
+    search: 6,
+  },
+  jobs: {
+    entries: 9,
+    labels: 51,
+    params: 49,
+    defs: 39,
+    defaults: 0,
+    search: 10,
+  },
+  check: { entries: 1, labels: 6, params: 5, defs: 1, defaults: 0, search: 2 },
+  hooks: {
+    entries: 5,
+    labels: 23,
+    params: 23,
+    defs: 4,
+    defaults: 0,
+    search: 6,
+  },
+  react: {
+    entries: 3,
+    labels: 15,
+    params: 16,
+    defs: 10,
+    defaults: 3,
+    search: 4,
+  },
+  types: {
+    entries: 54,
+    labels: 54,
+    params: 0,
+    defs: 21,
+    defaults: 0,
+    search: 64,
   },
   testing: {
     entries: 2,
@@ -475,66 +483,57 @@ describe("reference layout", () => {
       ))
         labels[label] = (labels[label] ?? 0) + 1;
     expect(labels).toEqual({
-      Parameters: 59,
-      Returns: 54,
-      Errors: 45,
-      Behaviour: 42,
-      Example: 3,
-      "See also": 51,
+      Parameters: 38,
+      Returns: 37,
+      Errors: 26,
+      Behaviour: 37,
+      Example: 33,
+      "See also": 107,
     });
 
-    const checks = pub("reference/checks/index.html");
-    expect(checks).toMatch(/<main id="content" class="[^"]*\bco-ref\b/);
+    const downloads = pub("reference/downloads/index.html");
+    expect(downloads).toMatch(/<main id="content" class="[^"]*\bco-ref\b/);
     // Hextra's attribute order: the search index splits pages on `<hN data-hextra-search-id="…"`
-    expect(checks).toContain(
-      `<h2 data-hextra-search-id="require" class="co-entry">`,
+    expect(downloads).toContain(
+      `<h2 data-hextra-search-id="downloadurl" class="co-entry">`,
     );
     // a linked type keeps its link; the <code> wrapper is dropped
-    expect(checks).toContain(
-      `<code class="co-name">scope</code><span class="co-type"><a href="/reference/access-client/#scoperef">ScopeRef&lt;K&gt;</a></span><span class="co-qual co-required">required</span>`,
+    expect(downloads).toContain(
+      `<code class="co-name">ref</code><span class="co-type"><a href="/reference/types/#objectref">ObjectRef</a></span><span class="co-qual co-required">required</span>`,
     );
-    // a nested row under an optional object
-    expect(checks).toContain(
-      `<code class="co-name">opts</code><span class="co-type"><a href="#checkoptions">CheckOptions</a></span><span class="co-qual">optional</span></span><ul>\n<li class="co-row"><span class="co-row-head"><code class="co-name">freshWithin</code>`,
+    // a nested row under an object with a default
+    expect(downloads).toContain(
+      `<code class="co-name">opts</code><span class="co-type"><a href="/reference/types/#downloadoptions">DownloadOptions</a></span><span class="co-default">default <code>{}</code></span></span>Its fields:\n<ul>\n<li class="co-row"><span class="co-row-head"><code class="co-name">ttl</code>`,
+    );
+    expect(downloads).toContain(
+      `<p class="co-label" data-label="Returns">Returns</p><p><code>Promise&lt;string | null&gt;</code>`,
+    );
+    expect(downloads).toContain(
+      `<li class="co-row co-def"><span class="co-row-head"><code>at must be a time in ms, got</code>`,
     );
     // a text-only label keeps its text, with no list of its own
-    expect(checks).toContain(
-      `<p class="co-label" data-label="Parameters">Parameters</p><p>as <a href="#require"><code>require</code></a>.</p>`,
-    );
-    expect(checks).toContain(
-      `<p class="co-label" data-label="Returns">Returns</p><p><code>Promise&lt;CheckResult&gt;</code>`,
-    );
-    expect(checks).toContain(
-      `<li class="co-row co-def"><span class="co-row-head"><code>Not allowed</code></span>`,
+    expect(pub("reference/mounting/index.html")).toContain(
+      `<p class="co-label" data-label="Parameters">Parameters</p><p>the second argument of <code>app.use</code>.</p>`,
     );
 
-    // ", default X" becomes co-default, a word default too
-    expect(pub("reference/policy/index.html")).toContain(
-      `<code class="co-name">ceiling</code><span class="co-type">&quot;inclusive&quot; | &quot;strict&quot;</span><span class="co-default">default <code>&quot;inclusive&quot;</code></span></span>Whether`,
+    // ", default X" becomes co-default
+    expect(pub("reference/react/index.html")).toContain(
+      `<code class="co-name">concurrency</code><span class="co-type">number</span><span class="co-default">default <code>4</code></span></span>How many`,
     );
-    const invitations = pub("reference/invitations/index.html");
-    expect(invitations).toContain(
-      `<code class="co-name">expiresInMs</code><span class="co-type">number</span><span class="co-default">default seven days</span></span>How long`,
+    expect(pub("reference/testing/index.html")).toContain(
+      `<code class="co-name">name</code><span class="co-type">string</span><span class="co-default">default <code>&quot;objects&quot;</code></span></span>`,
     );
-    // a conditional "Defaults to X when …" stays in the prose
-    const bind = invitations.match(
-      /<code class="co-name">bind<\/code>[\s\S]*?<\/li>/,
+    // a "Defaults to X" that isn't the opening sentence stays in the prose
+    const ttl = downloads.match(
+      /<code class="co-name">ttl<\/code>[\s\S]*?<\/li>/,
     )?.[0];
-    expect(bind).toContain(`<span class="co-qual">optional</span>`);
-    expect(bind).not.toContain("co-default");
-    expect(bind).toContain("Defaults to <code>&quot;email&quot;</code> when");
-    // so does one that isn't the opening sentence
-    const reachFrom = pub("reference/access-client/index.html").match(
-      /<code class="co-name">reachFrom<\/code>[\s\S]*?<\/li>/,
-    )?.[0];
-    expect(reachFrom).not.toContain("co-default");
-    expect(reachFrom).toContain(
-      "Defaults to <code>&quot;platform&quot;</code>.",
-    );
+    expect(ttl).toContain(`<span class="co-qual">optional</span>`);
+    expect(ttl).not.toContain("co-default");
+    expect(ttl).toContain("Defaults to the store&rsquo;s");
 
     for (const path of [
-      "grants/index.html",
-      "get-started/first-check/index.html",
+      "uploads/index.html",
+      "get-started/buckets/index.html",
     ]) {
       const html = pub(path);
       for (const name of ["co-ref", "co-entry", "co-label", "co-row"])
@@ -546,9 +545,9 @@ describe("reference layout", () => {
 
     // each entry's search fragment stops at its own end, never running on into the next
     // entry's name (what happens when the heading marker is missed)
-    expect(search["/reference/checks/"]?.data["require#require"]).toEndWith(
-      "See also: Your first check, can.",
-    );
+    expect(
+      search["/reference/downloads/"]?.data["downloadurl#downloadUrl"],
+    ).toEndWith("See also: downloadUrls, useTimeBucket, read, Downloads.");
     const runOn: string[] = [];
     for (const [url, { data }] of Object.entries(search)) {
       if (!url.startsWith("/reference/")) continue;
@@ -559,7 +558,7 @@ describe("reference layout", () => {
     }
     expect(runOn).toEqual([]);
 
-    const md = pub("reference/checks/index.md");
+    const md = pub("reference/downloads/index.md");
     expect(md).toContain("**Parameters:**");
     expect(md).not.toContain(`class="co-`); // the site's classes stay out of the markdown copy; prose may say "co-"
   });
@@ -584,31 +583,31 @@ describe("reference layout", () => {
     new RegExp(`<a\\s[^>]*href="${href}"[^>]*>`).exec(html)?.[0] ?? "";
 
   test("the reference has its own sidebar; the docs sidebar links to it once (pinned convex-objects commit)", () => {
-    const checks = pub("reference/checks/index.html");
-    const desktop = sidebarList(checks, "hx:max-md:hidden");
+    const downloads = pub("reference/downloads/index.html");
+    const desktop = sidebarList(downloads, "hx:max-md:hidden");
     expect(desktop).toMatch(/^<ul class="[^"]*\bco-ref-side\b/);
     expect(desktop).toMatch(
       /href="\/get-started\/"[^>]*>\s*<span[^>]*>‹ Docs</,
     );
     expect(desktop).toContain("API reference");
-    expect(checks).toContain("co-ref-back");
+    expect(downloads).toContain("co-ref-back");
     expect(desktop).toMatch(
       /href="\/reference\/"[^>]*>\s*<span[^>]*>Overview</,
     );
     // Overview, then the 13 pages in nav.json order, and nothing else
     const pages = [
-      "access-client",
-      "policy",
-      "checks",
-      "members",
-      "invitations",
-      "grants",
-      "audit",
-      "system",
-      "adapters",
-      "record-level",
-      "errors",
+      "objects-client",
+      "stores",
       "mounting",
+      "uploads",
+      "downloads",
+      "register",
+      "server-side",
+      "jobs",
+      "check",
+      "hooks",
+      "react",
+      "types",
       "testing",
     ];
     const at = pages.map((name) =>
@@ -623,42 +622,59 @@ describe("reference layout", () => {
         ...pages.map((name) => `/reference/${name}/`),
       ],
     );
-    expect(desktop).toMatch(/href="#require"[^>]*>\s*<code>require<\/code>/);
     expect(desktop).toMatch(
-      /href="#callerchecks"[^>]*>\s*<code>CallerChecks<\/code>/,
+      /href="#downloadurl"[^>]*>\s*<code>downloadUrl<\/code>/,
+    );
+    expect(desktop).toMatch(
+      /href="#publicurl"[^>]*>\s*<code>publicUrl<\/code>/,
     );
     expect(desktop).toMatch(/<ul class="co-ref-entries">/);
-    expect(anchor(desktop, "#require")).toContain("co-ref-entry");
-    // convex-objects's entries are all level 2: no sub-entries
+    expect(anchor(desktop, "#downloadurl")).toContain("co-ref-entry");
+    // this page's entries are all level 2: no sub-entries
     expect(desktop).not.toContain("co-ref-entry-sub");
-    expect(anchor(desktop, "/reference/checks/")).toContain(
+    expect(anchor(desktop, "/reference/downloads/")).toContain(
       "hextra-sidebar-active-item",
     );
-    expect(anchor(desktop, "/reference/policy/")).not.toContain(
+    expect(anchor(desktop, "/reference/stores/")).not.toContain(
       "hextra-sidebar-active-item",
     );
 
-    // the page with the most entries lists every one of them
-    const system = sidebarList(
-      pub("reference/system/index.html"),
+    // the page with the most entries lists every one of them; its entries are level 3, under
+    // headings that are not entries
+    const types = sidebarList(
+      pub("reference/types/index.html"),
       "hx:max-md:hidden",
     );
-    expect(system.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(23);
-    expect(system).toMatch(
-      /href="#systemaccesstransferownership"[^>]*>\s*<code>SystemAccess\.transferOwnership<\/code>/,
+    expect(types.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(54);
+    expect(types.match(/class="[^"]*\bco-ref-entry-sub\b/g)).toHaveLength(54);
+    expect(types).toMatch(/href="#objectid"[^>]*>\s*<code>ObjectId<\/code>/);
+    // one entry per field of a store declaration
+    const stores = sidebarList(
+      pub("reference/stores/index.html"),
+      "hx:max-md:hidden",
+    );
+    expect(stores.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(23);
+    expect(stores).toMatch(
+      /href="#storesprovider"[^>]*>\s*<code>stores\.provider<\/code>/,
     );
 
-    const mobile = sidebarList(checks, "hx:md:hidden");
+    const mobile = sidebarList(downloads, "hx:md:hidden");
     expect(mobile).toMatch(/^<ul class="[^"]*\bco-ref-side\b/);
-    for (const link of ["/get-started/", "/reference/", "/changelog/"])
+    for (const link of [
+      "/get-started/",
+      "/guides/",
+      "/reference/",
+      "/changelog/",
+    ])
       expect(mobile).toContain(`href="${link}"`);
-    expect(mobile).not.toContain(`href="/guides/"`);
-    expect(mobile).toMatch(/href="#require"[^>]*>\s*<code>require<\/code>/);
+    expect(mobile).toMatch(
+      /href="#downloadurl"[^>]*>\s*<code>downloadUrl<\/code>/,
+    );
 
-    const docs = sidebarList(pub("grants/index.html"), "hx:max-md:hidden");
+    const docs = sidebarList(pub("uploads/index.html"), "hx:max-md:hidden");
     expect(docs).not.toContain("co-ref-side");
     expect(docs.split(`href="/reference/"`)).toHaveLength(2);
-    expect(docs).not.toContain(`href="/reference/checks/"`);
+    expect(docs).not.toContain(`href="/reference/downloads/"`);
     const ref = docs.indexOf(`href="/reference/"`);
     const item = docs.slice(
       docs.lastIndexOf("<li", ref),
@@ -666,8 +682,9 @@ describe("reference layout", () => {
     );
     expect(item).toContain("API reference");
     expect(item).not.toContain("hextra-sidebar-collapsible-button");
-    expect(docs).toContain(`href="/grants/"`);
-    expect(docs).toContain(`href="/providers/moving-between-providers/"`);
+    expect(docs).toContain(`href="/uploads/"`);
+    expect(docs).toContain(`href="/guides/video-uploads/"`);
+    expect(docs).toContain(`href="/providers/changing-provider/"`);
   });
 
   test("the real homepage and llms.txt: every link resolves, no demo, no guides (pinned convex-objects commit)", () => {
