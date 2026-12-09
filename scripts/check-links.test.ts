@@ -709,6 +709,8 @@ describe("reference layout", () => {
       existsSync(join(built.site, "public/reference/uploads/index.md")),
     ).toBe(true);
     // nothing of the sibling sites' agent blocks
+    // every top-level page sorts before the first section after Get started: one Docs group
+    expect(llms.match(/^## Docs$/gm)).toHaveLength(1);
     for (const name of ["defineAccess", "Email", "sign-in adapter"])
       expect(llms).not.toContain(name);
   });
