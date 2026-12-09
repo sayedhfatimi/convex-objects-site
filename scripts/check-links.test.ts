@@ -687,29 +687,30 @@ describe("reference layout", () => {
     expect(docs).toContain(`href="/providers/changing-provider/"`);
   });
 
-  test("the real homepage and llms.txt: every link resolves, no demo, no guides (pinned convex-objects commit)", () => {
+  test("the real homepage and llms.txt: every link resolves, no demo (pinned convex-objects commit)", () => {
     const links = checkLinks(join(built.site, "public"));
     expect(links.out).toStartWith("ok:");
     expect(links.code).toBe(0);
 
-    // S3: no demo button or link until the demo exists, and convex-objects has no guides
+    // S3: no demo button or link until the demo exists; the guides are linked
     const home = pub("index.html");
     expect(home).not.toMatch(/demo/i);
-    expect(home).not.toMatch(/href="[^"]*\/guides\//);
-    expect(home).toContain(`<a href="/grants/">`);
+    expect(home).toContain(`<a href="/guides/profile-pictures/">`);
+    expect(home).toContain(`<a href="/providers/changing-provider/">`);
 
     // the agent block names this package and an example markdown copy that is built
     const llms = pub("llms.txt");
     expect(llms).toContain("`@sayedhfatimi/convex-objects`");
-    expect(llms).toContain("`defineAccess`");
+    expect(llms).toContain("`Objects`");
     expect(llms).toContain(
-      "https://convex-objects.dev/reference/checks/index.md",
+      "https://convex-objects.dev/reference/uploads/index.md",
     );
     expect(
-      existsSync(join(built.site, "public/reference/checks/index.md")),
+      existsSync(join(built.site, "public/reference/uploads/index.md")),
     ).toBe(true);
-    expect(llms).not.toContain("Email");
-    expect(llms).not.toContain("guides");
+    // nothing of the sibling sites' agent blocks
+    for (const name of ["defineAccess", "Email", "sign-in adapter"])
+      expect(llms).not.toContain(name);
   });
 
   test(
