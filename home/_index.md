@@ -10,7 +10,7 @@ toc: false
 <div class="co-hero">
 
 {{< hextra/hero-badge link="/providers/" >}}
-S3, R2, B2, MinIO, Convex storage and more&nbsp;→
+Presets for S3, R2, B2, MinIO, Convex storage and more&nbsp;→
 {{< /hextra/hero-badge >}}
 
 {{< hextra/hero-headline >}}
@@ -48,7 +48,7 @@ bun add @sayedhfatimi/convex-objects
 What it does
 {{< /hextra/hero-section >}}
 
-<p class="co-section-lead">One client, <code>Objects</code>, built from the stores you declare in code. Your functions decide who may do what; the component registers every object, signs its links and verifies what arrives. Browser uploads go straight to the provider: the bytes never pass through Convex.</p>
+<p class="co-section-lead">One client, <code>Objects</code>, built from the stores you declare in code. Your functions decide who may do what; the component registers every object, signs its links and verifies what arrives. Browser uploads to a bucket go straight to the provider: the bytes never pass through Convex.</p>
 
 {{< hextra/feature-grid >}}
   {{< hextra/feature-card
@@ -58,7 +58,7 @@ What it does
   >}}
   {{< hextra/feature-card
     title="Signed downloads"
-    subtitle="`downloadUrl` signs a link only for a registered object, and returns `null` for an unknown id, a key nobody registered, or a pending, failed or deleted object. File names, batches of links, and public URLs behind a CDN."
+    subtitle="`downloadUrl` signs a link only for a registered object, and returns `null` for an unknown id, a key nobody registered, or a pending, failed or deleted object. File names where the provider honours them, batches of links, and public URLs behind a CDN."
     link="/downloads/"
   >}}
   {{< hextra/feature-card
@@ -73,12 +73,12 @@ What it does
   >}}
   {{< hextra/feature-card
     title="Bucket check"
-    subtitle="A test of a store's set-up: credentials, bucket, write, read, delete, clock and CORS. Each step that fails says what to change in the provider's dashboard."
+    subtitle="A test of a store's set-up: credentials, bucket, write, read, delete, clock and, where the provider lets it be read, CORS. Each step that fails says what to change in the provider's dashboard."
     link="/bucket-check/"
   >}}
   {{< hextra/feature-card
     title="Tenants and quotas"
-    subtitle="Serve several customers from one deployment with `tenant`. Limit what each owner or tenant holds in bytes, objects or both; pending uploads count until they are verified."
+    subtitle="Serve several customers from one deployment with `tenant`. Limit what each owner or tenant holds in bytes, objects or both; pending uploads count at their declared size until they are verified."
     link="/tenants-and-quotas/"
   >}}
 {{< /hextra/feature-grid >}}
@@ -107,7 +107,7 @@ A worker outside Convex writes a run's files straight to the bucket under keys o
 Moving a store's objects to another provider is a data job, not a code change. Each object keeps its id, so every reference your tables hold stays valid, and links signed afterwards point at the new provider.
   {{< /use-case >}}
   {{< use-case title="Files that expire" link="/housekeeping/" >}}
-Give a store's objects an `expireAfter`, and each is deleted when it comes, as `delete` would: its bytes go, a tombstone stays and your `onDeleted` hook runs. Each object schedules its own next check, so there is no cron of yours.
+Give a store an `expireAfter`, and each new object is deleted that long after it is verified, as `delete` would: its bytes go, a tombstone stays and your `onDeleted` hook runs. Each object schedules its own next check, so there is no cron of yours.
   {{< /use-case >}}
   {{< use-case title="Start with no bucket" link="/get-started/convex-storage/" >}}
 A store on Convex's own file storage needs no bucket and no key, the quickest way to start. It has no listing and no stored headers; the page lists everything such a store can't do.
