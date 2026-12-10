@@ -31,12 +31,14 @@ Store files for your Convex app in **any S3-compatible bucket** or in Convex's o
 bun add @sayedhfatimi/convex-objects
 ```
 
+<a class="co-npm" href="https://www.npmjs.com/package/@sayedhfatimi/convex-objects"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path fill="#cb3837" d="M0 0h16v16H0z"/><path fill="#fff" d="M3 3h10v10h-2.5V5.5H8V13H3z"/></svg><span>@sayedhfatimi/convex-objects on npm</span></a>
+
 </div>
 
 <div class="co-ctas">
 
 {{< hextra/hero-button text="Get started" link="/get-started/" >}}
-{{< hextra/hero-button text="API reference" link="/reference/" >}}
+{{< hextra/hero-button text="Live demo" link="https://demo.convex-objects.dev" >}}
 
 </div>
 

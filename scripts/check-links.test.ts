@@ -686,14 +686,17 @@ describe("reference layout", () => {
     expect(docs).toContain(`href="/providers/changing-provider/"`);
   });
 
-  test("the real homepage and llms.txt: every link resolves, no demo (pinned convex-objects commit)", () => {
+  test("the real homepage and llms.txt: every link resolves, with the live demo and npm links (pinned convex-objects commit)", () => {
     const links = checkLinks(join(built.site, "public"));
     expect(links.out).toStartWith("ok:");
     expect(links.code).toBe(0);
 
-    // S3: no demo button or link until the demo exists; the guides are linked
+    // The demo exists now: the hero links it, and the install command links the npm page
     const home = pub("index.html");
-    expect(home).not.toMatch(/demo/i);
+    expect(home).toContain(`href="https://demo.convex-objects.dev"`);
+    expect(home).toContain(
+      `href="https://www.npmjs.com/package/@sayedhfatimi/convex-objects"`,
+    );
     expect(home).toContain(`<a href="/guides/profile-pictures/">`);
     expect(home).toContain(`<a href="/providers/changing-provider/">`);
 
