@@ -7,6 +7,9 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="convex-objects: Objects for Convex, any store." />
 <meta name="twitter:image:alt" content="convex-objects: Objects for Convex, any store." />
+{{- /* The docs for AI assistants (layouts/home.llms.txt). AI browsers open only addresses they have
+       seen, so every page names it; the footer links both files too. */}}
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 {{- /* Cloudflare Web Analytics: no cookies, so no consent banner. Only when the deploy sets the token;
        the snippet as the dashboard gives it. No integrity=: Cloudflare says SRI can't be applied
        safely, because beacon.min.js isn't version-pinned and changes. */ -}}

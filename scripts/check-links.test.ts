@@ -998,6 +998,49 @@ describe("pages for AI coding assistants", () => {
     },
     { timeout: 60_000 },
   );
+
+  test(
+    "every page links llms.txt and llms-full.txt (a head link and the footer), and the sitemap lists both",
+    () => {
+      const repo = fixtureRepo({
+        "docs/housekeeping.md": "# Grants\n\nA grant lends a role.\n",
+        "docs/get-started/README.md": "# Get started\n\nInstall, then check.\n",
+        "docs/get-started/buckets.md": "# Buckets\n\nA bucket holds files.\n",
+      });
+      const { code, out, site } = build({ CO_REF: "main", CO_REPO: repo });
+      expect(out).not.toContain("ERROR");
+      expect(code).toBe(0);
+      const pub = (path: string) =>
+        readFileSync(join(site, "public", path), "utf8");
+
+      // AI browsers open only addresses they have seen: the home page and an inner page both carry them
+      for (const path of ["index.html", "get-started/buckets/index.html"]) {
+        const html = pub(path);
+        const head = html.slice(0, html.indexOf("</head>"));
+        expect(head).toContain(
+          `<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">`,
+        );
+        const footer = html.slice(html.indexOf(`<div class="co-footer">`));
+        expect(footer).toContain(
+          `For AI assistants: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a>`,
+        );
+      }
+
+      // the sitemap: every page, plus the two text files
+      const sitemap = pub("sitemap.xml");
+      expect(sitemap).toContain(
+        "<loc>https://convex-objects.dev/get-started/buckets/</loc>",
+      );
+      expect(sitemap).toContain(
+        "<loc>https://convex-objects.dev/llms.txt</loc>",
+      );
+      expect(sitemap).toContain(
+        "<loc>https://convex-objects.dev/llms-full.txt</loc>",
+      );
+      expect(sitemap.match(/<loc>[^<]*llms/g)).toHaveLength(2);
+    },
+    { timeout: 60_000 },
+  );
 });
 
 describe("homepage use cases", () => {

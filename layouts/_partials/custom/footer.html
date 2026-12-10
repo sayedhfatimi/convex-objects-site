@@ -1,5 +1,6 @@
 {{- /* The footer on every page: which convex-objects release these docs are for (data/build.json,
-       written by prepare-content.sh), when they were built, and from which commits. */ -}}
+       written by prepare-content.sh), when they were built, and from which commits; then the docs
+       for AI assistants (llms.txt, llms-full.txt), linked so AI browsers can find them. */ -}}
 {{- with hugo.Data.build -}}
 <div class="co-footer">
   <p>
@@ -10,6 +11,7 @@
       · site <code>{{ substr .siteCommit 0 7 }}</code>
     </small>
   </p>
+  <p><small class="co-footer-commits">For AI assistants: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></small></p>
   <p class="co-footer-valeon">A Valeon project</p>
 </div>
 {{- end -}}
