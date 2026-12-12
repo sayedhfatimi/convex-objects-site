@@ -119,7 +119,7 @@ const SITE_FILES = [
  * commit on `main`. A SHA, not a branch, so the pinned counts don't move when `main` does.
  * Switch to `v0.1.0` once it is tagged.
  */
-const CONTENT_REF = "b06d2fd74b42bf3a499e1e68a6f40477d17437c1";
+const CONTENT_REF = "be6f05f60bce4d424ef4c54fd7d8e37911d0466b";
 
 /**
  * Runs scripts/build.sh in a temp copy of the site, so the repo's own src/, content/, public/,
@@ -366,12 +366,12 @@ const PINNED: Record<
     search: 3,
   },
   uploads: {
-    entries: 4,
-    labels: 24,
-    params: 34,
-    defs: 45,
+    entries: 5,
+    labels: 30,
+    params: 41,
+    defs: 60,
     defaults: 0,
-    search: 5,
+    search: 6,
   },
   downloads: {
     entries: 3,
@@ -382,12 +382,12 @@ const PINNED: Record<
     search: 4,
   },
   register: {
-    entries: 7,
-    labels: 35,
-    params: 26,
-    defs: 11,
+    entries: 8,
+    labels: 42,
+    params: 33,
+    defs: 15,
     defaults: 0,
-    search: 8,
+    search: 9,
   },
   "server-side": {
     entries: 5,
@@ -400,8 +400,8 @@ const PINNED: Record<
   jobs: {
     entries: 9,
     labels: 51,
-    params: 51,
-    defs: 52,
+    params: 55,
+    defs: 51,
     defaults: 0,
     search: 10,
   },
@@ -423,12 +423,12 @@ const PINNED: Record<
     search: 4,
   },
   types: {
-    entries: 58,
-    labels: 58,
+    entries: 61,
+    labels: 61,
     params: 0,
     defs: 21,
     defaults: 0,
-    search: 68,
+    search: 71,
   },
   testing: {
     entries: 2,
@@ -482,12 +482,12 @@ describe("reference layout", () => {
       ))
         labels[label] = (labels[label] ?? 0) + 1;
     expect(labels).toEqual({
-      Parameters: 39,
-      Returns: 38,
-      Errors: 27,
-      Behaviour: 38,
-      Example: 34,
-      "See also": 112,
+      Parameters: 41,
+      Returns: 40,
+      Errors: 29,
+      Behaviour: 40,
+      Example: 37,
+      "See also": 117,
     });
 
     const downloads = pub("reference/downloads/index.html");
@@ -644,8 +644,8 @@ describe("reference layout", () => {
       pub("reference/types/index.html"),
       "hx:max-md:hidden",
     );
-    expect(types.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(58);
-    expect(types.match(/class="[^"]*\bco-ref-entry-sub\b/g)).toHaveLength(58);
+    expect(types.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(61);
+    expect(types.match(/class="[^"]*\bco-ref-entry-sub\b/g)).toHaveLength(61);
     expect(types).toMatch(/href="#objectid"[^>]*>\s*<code>ObjectId<\/code>/);
     // one entry per field of a store declaration
     const stores = sidebarList(
