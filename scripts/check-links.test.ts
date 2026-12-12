@@ -119,7 +119,7 @@ const SITE_FILES = [
  * commit on `main`. A SHA, not a branch, so the pinned counts don't move when `main` does.
  * Switch to `v0.1.0` once it is tagged.
  */
-const CONTENT_REF = "f8e97a132f02cd21c92b89c770b2d4cd67d66c41";
+const CONTENT_REF = "dc27383c464352537f1094753acfb8da39208f1d";
 
 /**
  * Runs scripts/build.sh in a temp copy of the site, so the repo's own src/, content/, public/,
