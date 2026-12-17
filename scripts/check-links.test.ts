@@ -119,7 +119,7 @@ const SITE_FILES = [
  * commit on `main`. A SHA, not a branch, so the pinned counts don't move when `main` does.
  * Switch to `v0.1.0` once it is tagged.
  */
-const CONTENT_REF = "e7bdd97abcc6728879a54a3654677c135dff81d8";
+const CONTENT_REF = "444cc4d589a966ecd81d89a0c62c4c596a28299a";
 
 /**
  * Runs scripts/build.sh in a temp copy of the site, so the repo's own src/, content/, public/,
@@ -393,7 +393,7 @@ const PINNED: Record<
     entries: 5,
     labels: 30,
     params: 26,
-    defs: 20,
+    defs: 21,
     defaults: 2,
     search: 6,
   },
