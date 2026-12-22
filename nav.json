@@ -5,6 +5,10 @@
     "title": "Convex file storage",
     "weight": 30
   },
+  "get-started/app-storage.md": {
+    "title": "Your app's file storage",
+    "weight": 35
+  },
   "what-your-app-writes.md": { "title": "What your app writes", "weight": 40 },
   "uploads.md": { "title": "Uploads", "weight": 50 },
   "downloads.md": { "title": "Downloads", "weight": 60 },

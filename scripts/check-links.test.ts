@@ -119,7 +119,7 @@ const SITE_FILES = [
  * commit on `main`. A SHA, not a branch, so the pinned counts don't move when `main` does.
  * Switch to `v0.1.0` once it is tagged.
  */
-const CONTENT_REF = "444cc4d589a966ecd81d89a0c62c4c596a28299a";
+const CONTENT_REF = "3281133fcfa62d781a74bb173bd69ee92aaa743f";
 
 /**
  * Runs scripts/build.sh in a temp copy of the site, so the repo's own src/, content/, public/,
@@ -342,12 +342,12 @@ const PINNED: Record<
   }
 > = {
   "objects-client": {
-    entries: 4,
-    labels: 7,
+    entries: 5,
+    labels: 8,
     params: 2,
-    defs: 9,
+    defs: 11,
     defaults: 0,
-    search: 6,
+    search: 7,
   },
   stores: {
     entries: 23,
@@ -369,7 +369,7 @@ const PINNED: Record<
     entries: 5,
     labels: 30,
     params: 41,
-    defs: 60,
+    defs: 62,
     defaults: 0,
     search: 6,
   },
@@ -382,18 +382,18 @@ const PINNED: Record<
     search: 4,
   },
   register: {
-    entries: 8,
-    labels: 42,
-    params: 33,
-    defs: 16,
+    entries: 10,
+    labels: 52,
+    params: 43,
+    defs: 29,
     defaults: 0,
-    search: 9,
+    search: 11,
   },
   "server-side": {
     entries: 5,
     labels: 30,
     params: 26,
-    defs: 21,
+    defs: 24,
     defaults: 2,
     search: 6,
   },
@@ -401,18 +401,18 @@ const PINNED: Record<
     entries: 9,
     labels: 51,
     params: 55,
-    defs: 55,
+    defs: 60,
     defaults: 0,
     search: 10,
   },
   check: { entries: 1, labels: 6, params: 5, defs: 1, defaults: 0, search: 2 },
   hooks: {
-    entries: 5,
-    labels: 23,
+    entries: 6,
+    labels: 28,
     params: 23,
-    defs: 4,
+    defs: 6,
     defaults: 0,
-    search: 6,
+    search: 7,
   },
   react: {
     entries: 3,
@@ -423,12 +423,12 @@ const PINNED: Record<
     search: 4,
   },
   types: {
-    entries: 61,
-    labels: 61,
+    entries: 67,
+    labels: 67,
     params: 0,
     defs: 21,
     defaults: 0,
-    search: 71,
+    search: 77,
   },
   testing: {
     entries: 2,
@@ -482,12 +482,12 @@ describe("reference layout", () => {
       ))
         labels[label] = (labels[label] ?? 0) + 1;
     expect(labels).toEqual({
-      Parameters: 41,
-      Returns: 40,
-      Errors: 29,
-      Behaviour: 40,
+      Parameters: 44,
+      Returns: 43,
+      Errors: 32,
+      Behaviour: 43,
       Example: 37,
-      "See also": 117,
+      "See also": 127,
     });
 
     const downloads = pub("reference/downloads/index.html");
@@ -644,8 +644,8 @@ describe("reference layout", () => {
       pub("reference/types/index.html"),
       "hx:max-md:hidden",
     );
-    expect(types.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(61);
-    expect(types.match(/class="[^"]*\bco-ref-entry-sub\b/g)).toHaveLength(61);
+    expect(types.match(/class="[^"]*\bco-ref-entry\b/g)).toHaveLength(67);
+    expect(types.match(/class="[^"]*\bco-ref-entry-sub\b/g)).toHaveLength(67);
     expect(types).toMatch(/href="#objectid"[^>]*>\s*<code>ObjectId<\/code>/);
     // one entry per field of a store declaration
     const stores = sidebarList(
